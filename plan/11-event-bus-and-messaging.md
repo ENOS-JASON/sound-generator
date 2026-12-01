@@ -54,7 +54,7 @@ Offline/headless solver uses the SAME command, event and clock contracts,
 with a synchronous local dispatcher; no browser port is necessary.
 ```
 
-The actual fast engine may live inside AudioWorklet, or in a Worker if transport benchmarks justify it. Either way, **the authoritative domain event stream has exactly one owner per run**. An integration adapter distributes read-only copies. Subscribers must not modify the payload or physics state.
+Per [accepted ADR-001](decisions/ADR-001-physics-audio-ownership.md), the fast engine lives in the Worker, not AudioWorklet. **The authoritative domain event stream has exactly one owner per run**, the physics Worker. An integration adapter distributes read-only copies. Subscribers must not modify the payload or physics state.
 
 ## Envelope and clock contract
 

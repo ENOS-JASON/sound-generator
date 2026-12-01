@@ -3,8 +3,8 @@
   import {
     createAudioUnlock,
     detectCapabilities,
+    type AudioUnlockStatus,
   } from '../../app/capabilities/index';
-  import type { AudioUnlockStatus } from '../../app/capabilities/index';
 
   let { showPreview }: { showPreview: boolean } = $props();
   let capabilities = $state<ReturnType<typeof detectCapabilities> | null>(null);
@@ -15,6 +15,21 @@
   });
   let canvas = $state<HTMLCanvasElement>();
   let unlock: ReturnType<typeof createAudioUnlock> | undefined;
+  let renderMode = $derived(capabilities?.canvas2d ? '2d' : 'telemetry');
+  let renderLabel = $derived(
+    capabilities?.canvas2d ? 'Canvas 2D fixture' : 'Telemetry only',
+  );
+  let webglLabel = $derived(
+    capabilities?.webgl
+      ? 'WebGL detected; 3D not implemented'
+      : 'WebGL unavailable',
+  );
+  let audioState = $derived(
+    capabilities?.audioContext ? audio.state : 'unavailable',
+  );
+  let audioMessage = $derived(
+    capabilities?.audioContext ? audio.message : 'AudioContext unavailable.',
+  );
 
   onMount(() => {
     const detected = detectCapabilities();
@@ -48,25 +63,19 @@
   {#if capabilities}
     <p>
       <strong>Rendering:</strong>
-      <span
-        id="capability-render-mode"
-        data-mode={capabilities.canvas2d ? '2d' : 'telemetry'}
-      >
-        {capabilities.canvas2d ? 'Canvas 2D fixture' : 'Telemetry only'}
+      <span id="capability-render-mode" data-mode={renderMode}>
+        {renderLabel}
       </span>
-      · {capabilities.webgl
-        ? 'WebGL detected; 3D not implemented'
-        : 'WebGL unavailable'}
-      · <a href="#/diagnostics">Open telemetry</a>
+      · {webglLabel} · <a href="#/diagnostics">Open telemetry</a>
     </p>
     <p>
       <strong>Audio:</strong>
       <span
         id="capability-audio-status"
         role="status"
-        data-state={capabilities.audioContext ? audio.state : 'unavailable'}
+        data-state={audioState}
       >
-        {capabilities.audioContext ? audio.message : 'AudioContext unavailable.'}
+        {audioMessage}
         {#if audio.sampleRate !== null}
           ({audio.sampleRate} Hz)
         {/if}
@@ -85,18 +94,16 @@
       <p role="alert">Audio unavailable: {audio.message}</p>
     {/if}
     {#if !capabilities.audioWorklet}
-      <p>
-        AudioWorklet unavailable; simulation and telemetry remain accessible.
-      </p>
+      <p>AudioWorklet unavailable. Telemetry remains accessible.</p>
     {/if}
     <details>
       <summary>Capability details</summary>
+      <p>Secure context: {capabilities.secureContext ? 'yes' : 'no'}</p>
+      <p>Worker: {capabilities.worker ? 'yes' : 'no'}</p>
+      <p>WebAssembly: {capabilities.webAssembly ? 'yes' : 'no'}</p>
+      <p>WebGPU API: {capabilities.webgpuApi ? 'detected' : 'unavailable'}</p>
       <p>
-        Secure context: {capabilities.secureContext ? 'yes' : 'no'} · Worker:
-        {capabilities.worker ? 'yes' : 'no'} · WebAssembly:
-        {capabilities.webAssembly ? 'yes' : 'no'} · WebGPU API:
-        {capabilities.webgpuApi ? 'detected' : 'unavailable'} · Cross-origin isolation:
-        {capabilities.crossOriginIsolated ? 'yes' : 'no'}
+        Cross-origin isolation: {capabilities.crossOriginIsolated ? 'yes' : 'no'}
       </p>
     </details>
   {/if}

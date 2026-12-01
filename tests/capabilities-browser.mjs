@@ -7,14 +7,10 @@ export async function verifyCapabilitiesBrowser(
   origin,
 ) {
   const path = origin + '/sound-generator/';
-  const readAudio = () =>
-    evaluate(
-      "document.querySelector('#capability-audio-status')?.dataset.state",
-    );
-  const readMode = () =>
-    evaluate(
-      "document.querySelector('#capability-render-mode')?.dataset.mode",
-    );
+  const audioStatus = "document.querySelector('#capability-audio-status')";
+  const renderStatus = "document.querySelector('#capability-render-mode')";
+  const readAudio = () => evaluate(audioStatus + '?.dataset.state');
+  const readMode = () => evaluate(renderStatus + '?.dataset.mode');
   const clickAudio = () =>
     evaluate("document.querySelector('#unlock-audio').click(); true");
 
@@ -22,9 +18,7 @@ export async function verifyCapabilitiesBrowser(
   await waitFor(async () => (await readAudio()) === 'locked');
   await clickAudio();
   await waitFor(async () => (await readAudio()) === 'running');
-  const sampleRate = await evaluate(
-    "document.querySelector('#capability-audio-status').textContent.trim()",
-  );
+  const sampleRate = await evaluate(audioStatus + '.textContent.trim()');
   assert.match(sampleRate, /\d+ Hz/);
 
   const { identifier } = await call('Page.addScriptToEvaluateOnNewDocument', {
@@ -61,7 +55,8 @@ export async function verifyCapabilitiesBrowser(
   });
   try {
     await call('Page.navigate', { url: path + '?capability=mock#/drive' });
-    await waitFor(async () => (await readMode()) === '2d');
+    await waitFor(async () => (await readAudio()) === 'locked');
+    assert.equal(await readMode(), '2d');
     assert.equal(await readAudio(), 'locked');
     assert.equal(await evaluate('Boolean(window.__capAudio)'), false);
     assert.equal(
@@ -88,18 +83,15 @@ export async function verifyCapabilitiesBrowser(
     await clickAudio();
     await waitFor(async () => (await readAudio()) === 'running');
     await evaluate("location.hash = '#/diagnostics'; true");
-    await waitFor(() =>
-      evaluate("!!document.querySelector('#domain-event-count')"),
-    );
+    const telemetryReady = "!!document.querySelector('#domain-event-count')";
+    await waitFor(() => evaluate(telemetryReady));
     assert.equal(await readAudio(), 'running');
 
     await call('Page.navigate', { url: path + '?capability=noCanvas#/drive' });
-    await waitFor(async () => (await readMode()) === 'telemetry');
-    assert.equal(await readAudio(), 'unavailable');
+    await waitFor(async () => (await readAudio()) === 'unavailable');
+    assert.equal(await readMode(), 'telemetry');
     await evaluate("location.hash = '#/diagnostics'; true");
-    await waitFor(() =>
-      evaluate("!!document.querySelector('#domain-event-count')"),
-    );
+    await waitFor(() => evaluate(telemetryReady));
     await evaluate("document.querySelector('#step-mock').click(); true");
     assert.equal(
       await evaluate(
