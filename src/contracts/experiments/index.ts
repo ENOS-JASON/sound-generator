@@ -193,10 +193,8 @@ export function validateReferenceManifest(
   }
   exactKeys(manifest.graph, graphKeys);
   validatePortGraph(manifest.graph, registry);
-  exactKeys(
-    manifest.parts,
-    manifest.graph.components.map((node) => node.id),
-  );
+  const componentIds = manifest.graph.components.map((node) => node.id);
+  exactKeys(manifest.parts, componentIds);
   for (const part of Object.values(manifest.parts)) {
     exactKeys(part, [
       'providerVersion',
@@ -248,10 +246,8 @@ export function diffReferenceManifests(
 ): ManifestDiffV1 {
   validateReferenceManifest(baseline, registry);
   validateReferenceManifest(variant, registry);
-  const ids = new Set([
-    ...Object.keys(baseline.parts),
-    ...Object.keys(variant.parts),
-  ]);
+  const ids = new Set(Object.keys(baseline.parts));
+  for (const id of Object.keys(variant.parts)) ids.add(id);
   const sortedIds = [...ids].sort();
   const parts: PartChangeV1[] = [];
   for (const componentId of sortedIds) {
@@ -400,9 +396,9 @@ export function decodeExperiment(
 export async function experimentContentHash(value: unknown): Promise<string> {
   const bytes = new TextEncoder().encode(canonicalExperimentJson(value));
   const digest = await crypto.subtle.digest('SHA-256', bytes);
-  return Array.from(new Uint8Array(digest), (byte) =>
-    byte.toString(16).padStart(2, '0'),
-  ).join('');
+  const raw = new Uint8Array(digest);
+  const hex = Array.from(raw, (byte) => byte.toString(16).padStart(2, '0'));
+  return hex.join('');
 }
 
 export type ReferencePlatform = 'windows' | 'linux' | 'browser';
