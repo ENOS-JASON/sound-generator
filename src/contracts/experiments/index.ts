@@ -18,12 +18,7 @@ export const EXPERIMENT_VERSION = 1 as const;
 export const MAX_EXPERIMENT_JSON_BYTES = 8 * 1024 * 1024;
 
 export type JsonValue =
-  | null
-  | boolean
-  | number
-  | string
-  | readonly JsonValue[]
-  | JsonObject;
+  null | boolean | number | string | readonly JsonValue[] | JsonObject;
 export interface JsonObject {
   readonly [key: string]: JsonValue;
 }
@@ -523,9 +518,7 @@ export interface ReferenceRunResultV1 {
   readonly backend: ReferenceBackendCapabilityV1;
   readonly status: 'completed' | 'failed' | 'cancelled' | 'resource-failure';
   readonly confidence:
-    | 'simulation-estimate'
-    | 'numerically-validated'
-    | 'measurement-compared';
+    'simulation-estimate' | 'numerically-validated' | 'measurement-compared';
   readonly numericalEvidence: JsonObject;
   readonly warnings: readonly string[];
   readonly artifacts: readonly ReferenceArtifactV1[];
