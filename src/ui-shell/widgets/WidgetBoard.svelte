@@ -73,6 +73,10 @@
 
   function moveDrag(event: PointerEvent): void {
     if (!drag || drag.pointerId !== event.pointerId) return;
+    if (event.buttons === 0) {
+      drag = null;
+      return;
+    }
     registry.move(
       drag.id,
       drag.x + event.clientX - drag.dx,
@@ -83,6 +87,16 @@
 
   function endDrag(event: PointerEvent): void {
     if (drag?.pointerId === event.pointerId) drag = null;
+  }
+
+  function lostCapture(event: PointerEvent): void {
+    // Capture can be lost while the pointer is still pressed. Window-level
+    // listeners can continue the drag until release, cancellation or blur.
+    if (event.buttons === 0) endDrag(event);
+  }
+
+  function cancelDrag(): void {
+    drag = null;
   }
 
   function keyboard(event: KeyboardEvent, id: WidgetId): void {
@@ -132,6 +146,7 @@
 
 <svelte:window
   onresize={resize}
+  onblur={cancelDrag}
   onpointermove={moveDrag}
   onpointerup={endDrag}
   onpointercancel={endDrag}
@@ -176,7 +191,7 @@
           class="drag-handle"
           aria-label={'Move ' + labels[id]}
           onpointerdown={(event) => startDrag(event, id)}
-          onlostpointercapture={endDrag}
+          onlostpointercapture={lostCapture}
           onkeydown={(event) => keyboard(event, id)}
         >
           {labels[id]}

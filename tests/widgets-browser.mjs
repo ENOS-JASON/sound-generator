@@ -112,6 +112,19 @@ export async function verifyWidgetsBrowser(call, evaluate, waitFor) {
       );
       const moved = await placement(id);
       assert.deepEqual(moved, { x: before.x + dx, y: before.y + dy });
+      await call('Input.dispatchMouseEvent', {
+        type: 'mouseMoved',
+        buttons: 0,
+        x: target.x + 10,
+        y: target.y + 10,
+      });
+      await waitFor(() =>
+        evaluate(`window.__widgetDragTrace.some(
+          (event) => event.type === 'pointermove' && event.buttons === 0 &&
+            event.x === ${target.x + 10} && event.y === ${target.y + 10}
+        )`),
+      );
+      assert.deepEqual(await placement(id), moved);
       return moved;
     } catch (error) {
       const trace = await evaluate('window.__widgetDragTrace');
