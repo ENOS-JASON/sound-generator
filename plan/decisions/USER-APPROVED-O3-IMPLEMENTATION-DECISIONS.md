@@ -58,3 +58,5 @@
 > O3-14: A — An Advanced/Expert mode toggle, without authentication  
 > O3-15: B — Also changes crossing component contracts, ownership boundaries or shared APIs  
 > Additional constraints: I have a i9 of tenth generation with a gtx 1080 so that must be supported
+
+**2026-12-01 decision reconciliation:** [ADR-001](ADR-001-physics-audio-ownership.md) is accepted after eight full primary-desktop comparisons and explicit owner approval. The Worker owns authoritative physics/clock/events, and AudioWorklet owns synthesis/DSP/output. Historical references above to the pending desktop comparison or solver ownership selection are superseded. Live integration and the documented missing performance measurements remain unverified; no fixture or milestone completion is inferred.
