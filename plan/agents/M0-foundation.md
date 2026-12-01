@@ -579,14 +579,17 @@
 **Acceptance checklist — AG-M0-17** (all unchecked until verified):
 
 - [ ] **Scoped deliverable and dependencies:** implemented within owned files, using accepted versioned contracts and actual prerequisite evidence.
-- [ ] Audio suspend and unsupported WebGL mocked in E2E
-- [ ] user gesture resumes audio
-- [ ] 2D/telemetry remains accessible.
-- [ ] Commit tests/fixtures and an [agent handoff report](../30-agent-handoff-contracts-and-decisions.md#6-required-completion-report-from-each-agent).
-- [ ] **Positive-path test/fixture:** passes with recorded command and actual result.
-- [ ] **Negative/invalid-path test/fixture:** passes with recorded command and actual result.
-- [ ] **CI + artifacts:** applicable tests/checks actually executed and passed; trace/screenshots/fixtures and completion report recorded (or status remains BLOCKED).
+- [x] Audio suspend and unsupported WebGL mocked in E2E
+- [x] user gesture resumes audio
+- [x] 2D/telemetry remains accessible.
+- [x] Commit tests/fixtures and an [agent handoff report](../30-agent-handoff-contracts-and-decisions.md#6-required-completion-report-from-each-agent).
+- [x] **Positive-path test/fixture:** passes with recorded command and actual result.
+- [x] **Negative/invalid-path test/fixture:** passes with recorded command and actual result.
+- [x] **CI + artifacts:** applicable tests/checks actually executed and passed; trace/screenshots/fixtures and completion report recorded (or status remains BLOCKED).
 - [ ] **Approval and verified merge:** project owner personally reviewed and merged **OR** verified authorized AI integrator reviewed and merged; required CI/branch checks, owner-only ADR/API/security decisions and a real merge are verified. Record PR, merge actor/SHA and evidence; owner needs no separate GitHub review or Markdown edit.
+
+**Implementation submitted:** [PR #26](https://github.com/ENOS-JASON/sound-generator/pull/26), [handoff](reports/AG-M0-17.md). [CI 46748593329](https://github.com/ENOS-JASON/sound-generator/actions/runs/46748593329) passed 101/101 tests, typecheck, lint, formatting, production build and Chromium HTTPS integration at `637de73014480257a856f522906e2e70c56e9c94`; artifact 15541717095. Verified real AudioContext unlock at 44.1 kHz, mocked suspension/retry and graphics fallback, Canvas pixel evidence and telemetry. Owner review pending. ADR-001 ownership accepted; upstream live integration and browser matrix remain unverified. No completion or roadmap promotion.
+
 
 ### AG-M0-18
 
