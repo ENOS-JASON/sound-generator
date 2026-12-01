@@ -35,16 +35,7 @@
     const detected = detectCapabilities();
     // Check the real preview canvas as well as the detached probe.
     try {
-      const drawing = canvas?.getContext('2d');
-      if (drawing) {
-        drawing.fillStyle = '#303a49';
-        drawing.fillRect(0, 0, 320, 48);
-        drawing.fillStyle = '#ffffff';
-        drawing.font = '16px system-ui';
-        drawing.fillText('Canvas 2D capability fixture', 12, 29);
-      } else {
-        detected.canvas2d = false;
-      }
+      if (!canvas?.getContext('2d')) detected.canvas2d = false;
     } catch {
       detected.canvas2d = false;
     }
@@ -56,6 +47,18 @@
       );
     }
     return () => unlock?.dispose();
+  });
+
+  // Draw after DOM updates, and repaint when the Drive preview is revealed.
+  $effect(() => {
+    if (!showPreview || !capabilities?.canvas2d || !canvas) return;
+    const drawing = canvas.getContext('2d');
+    if (!drawing) return;
+    drawing.fillStyle = '#303a49';
+    drawing.fillRect(0, 0, canvas.width, canvas.height);
+    drawing.fillStyle = '#ffffff';
+    drawing.font = '16px system-ui';
+    drawing.fillText('Canvas 2D capability fixture', 12, 29);
   });
 </script>
 

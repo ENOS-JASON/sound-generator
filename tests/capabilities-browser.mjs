@@ -59,15 +59,19 @@ export async function verifyCapabilitiesBrowser(
     assert.equal(await readMode(), '2d');
     assert.equal(await readAudio(), 'locked');
     assert.equal(await evaluate('Boolean(window.__capAudio)'), false);
-    assert.equal(
-      await evaluate(`(() => {
-        const canvas = document.querySelector('#capability-canvas');
-        const alpha = canvas.getContext('2d').getImageData(0, 0, 1, 1).data[3];
-        return !canvas.hidden && alpha > 0 &&
-          document.querySelector('.capability-panel').textContent.includes('WebGL unavailable');
-      })()`),
-      true,
-    );
+    const preview = await evaluate(`(() => {
+      const canvas = document.querySelector('#capability-canvas');
+      return {
+        hidden: canvas.hidden,
+        alpha: canvas.getContext('2d').getImageData(0, 0, 1, 1).data[3],
+        webglUnavailable: document.querySelector('.capability-panel').textContent.includes('WebGL unavailable'),
+        hash: location.hash,
+      };
+    })()`);
+    assert.equal(preview.hash, '#/drive');
+    assert.equal(preview.hidden, false, JSON.stringify(preview));
+    assert.ok(preview.alpha > 0, JSON.stringify(preview));
+    assert.equal(preview.webglUnavailable, true, JSON.stringify(preview));
     await evaluate('window.__denyAudio = true; true');
     await clickAudio();
     await waitFor(async () => (await readAudio()) === 'error');
