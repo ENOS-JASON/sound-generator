@@ -29,12 +29,6 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Typecheck, lint, format, test and build
         run: npm run check
-      - name: Show exact Prettier diff on failure
-        if: failure()
-        run: |
-          file=src/ui-shell/notifications/CapabilityPanel.svelte
-          ./node_modules/.bin/prettier "$file" > /tmp/capability-formatted.svelte
-          diff -u "$file" /tmp/capability-formatted.svelte || true
       - name: Verify Vite Pages asset paths
         run: node tests/pages-smoke.mjs static
       - name: Smoke test direct hash links and refresh over HTTPS in Chromium

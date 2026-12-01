@@ -99,7 +99,9 @@
       <p>WebAssembly: {capabilities.webAssembly ? 'yes' : 'no'}</p>
       <p>WebGPU API: {capabilities.webgpuApi ? 'detected' : 'unavailable'}</p>
       <p>
-        Cross-origin isolation: {capabilities.crossOriginIsolated ? 'yes' : 'no'}
+        Cross-origin isolation: {capabilities.crossOriginIsolated
+          ? 'yes'
+          : 'no'}
       </p>
     </details>
   {/if}
