@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import CapabilityPanel from './ui-shell/notifications/CapabilityPanel.svelte';
   import WidgetBoard from './ui-shell/widgets/WidgetBoard.svelte';
   import { navigation, resolveHashRoute, routeHref } from './app/routing';
   import {
@@ -106,6 +107,8 @@
       <p role="alert">{error}</p>
     {/if}
   </section>
+
+  <CapabilityPanel showPreview={currentRoute === 'drive'} />
 
   <main id="main-content">
     <h1>{heading()}</h1>

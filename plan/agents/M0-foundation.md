@@ -554,6 +554,8 @@
 
 **Verified evidence:** [PR #25](https://github.com/ENOS-JASON/sound-generator/pull/25), [passing CI 46686270972](https://github.com/ENOS-JASON/sound-generator/actions/runs/46686270972) at `ac72880ce797ecceb8f1dba7507f1df37bcd6979`: `npm run check` passed 98/98 tests (including all five experiment fixtures), typecheck, lint, format and build; static and Chromium HTTPS smoke passed. Artifact `15509196143`. See [handoff](reports/AG-M0-16.md). Scope and approval remain unchecked pending owner review of proposed ADR-007 and the explicitly requested widget drag regression fix; no COMPLETE or roadmap promotion before verified merge.
 
+**Post-merge reconciliation (2026-12-01):** [PR #25](https://github.com/ENOS-JASON/sound-generator/pull/25) is verified merged by `ENOS-JASON` at `aafc42a3614d6c6a18be10b506050d890a435fba`; final [PR CI 46686523623](https://github.com/ENOS-JASON/sound-generator/actions/runs/46686523623) passed 98/98 tests, typecheck, lint, formatting, build and Chromium HTTPS preview, including the widget drag regression. ADR-007 remains explicitly proposed pending architectural acceptance; no COMPLETE or roadmap promotion.
+
 ### AG-M0-17
 
 - [ ] **AG-M0-17 COMPLETE** — check LAST, only after every criterion below passes, CI/integration review is accepted, and a real merged PR/commit is linked.
@@ -581,6 +583,8 @@
 - [ ] **Negative/invalid-path test/fixture:** passes with recorded command and actual result.
 - [ ] **CI + artifacts:** applicable tests/checks actually executed and passed; trace/screenshots/fixtures and completion report recorded (or status remains BLOCKED).
 - [ ] **Approval and verified merge:** project owner personally reviewed and merged **OR** verified authorized AI integrator reviewed and merged; required CI/branch checks, owner-only ADR/API/security decisions and a real merge are verified. Record PR, merge actor/SHA and evidence; owner needs no separate GitHub review or Markdown edit.
+
+**Implementation submitted:** see [handoff](reports/AG-M0-17.md). Acceptance evidence will be checked only after passing CI. Upstream integration, browser version matrix and owner review remain pending.
 
 ### AG-M0-18
 
