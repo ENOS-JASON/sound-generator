@@ -36,7 +36,7 @@ See [agent contracts and working proposals](../30-agent-handoff-contracts-and-de
 | ADR-004 | Event/command IDs and control-plane aliasing | `AG-M0-09` |
 | ADR-005 | **Both audio modes; default pitch-lowered physical slowdown** approved (UD-R1-07, UD-R2-03); DSP budget/persistence open | **`AG-M0-10` accountable**, `AG-M0-12` consulted |
 | ADR-006 | **ZIP first** with JSON manifest/chunks; only select optional **Parquet/HDF5 after measured study needs** and owner review (O3-11 C); codec/container details open | `AG-M0-13` |
-| ADR-007 | **Windows + Linux**, **multicore CPU plus prioritized NVIDIA CUDA**, compatible **GTX1080 Pascal `sm_61` CUDA12.x** path and fallback (O3-10 B); exact solver backend/capability thresholds open | `AG-M0-16` and `AG-M6D-08` |
+| [ADR-007](ADR-007-reference-compute-boundary.md) | **Accepted:** backend-neutral reference experiment/compute boundary; **Windows + Linux**, **multicore CPU plus prioritized NVIDIA CUDA**, compatible **GTX1080 Pascal `sm_61` CUDA12.x** path and fallback (O3-10 B); exact solver backend/capability thresholds and hardware validation remain open | `AG-M0-16` contract complete; `AG-M6D-03a/08` provider implementation |
 | ADR-008 | Supported/approximate/planned/unsupported capability state | `AG-M0-04` |
 | ADR-009 | **Numerical and available real-measurement validation, explicit confidence status** (UD-R2-05); model-specific tolerances open | **`AG-M0-03` accountable** for schema, provider owner consulted for its thresholds |
 | ADR-010 | **Real recordings for calibration/validation only; imported and bundled catalog** (UD-R2-04, UD-R3-06). Bundled recordings permitted **only after redistribution/license evidence**, never playback. | `AG-M7-12` + `AG-M8-03` | 
