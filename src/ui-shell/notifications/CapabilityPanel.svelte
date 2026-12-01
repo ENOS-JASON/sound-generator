@@ -70,11 +70,7 @@
     </p>
     <p>
       <strong>Audio:</strong>
-      <span
-        id="capability-audio-status"
-        role="status"
-        data-state={audioState}
-      >
+      <span id="capability-audio-status" role="status" data-state={audioState}>
         {audioMessage}
         {#if audio.sampleRate !== null}
           ({audio.sampleRate} Hz)
