@@ -527,7 +527,7 @@
 
 ### AG-M0-16
 
-- [ ] **AG-M0-16 COMPLETE** — check LAST, only after every criterion below passes, CI/integration review is accepted, and a real merged PR/commit is linked.
+- [x] **AG-M0-16 COMPLETE** — accepted backend-neutral contracts and verified owner-authorized merge; [ADR-007 accepted](../decisions/ADR-007-reference-compute-boundary.md). Owner-authorized [PR #25](https://github.com/ENOS-JASON/sound-generator/pull/25) was merged by `ENOS-JASON` on 2026-12-01 at `aafc42a3614d6c6a18be10b506050d890a435fba`. Final [PR CI 46686523623](https://github.com/ENOS-JASON/sound-generator/actions/runs/46686523623) on `33508675cb371af9c6e12cd7d92384be58e07bcd` passed 98/98 tests, strict typecheck, lint, formatting, build and Chromium HTTPS smoke, including the widget drag regression.
 
 **Approved O3 implementation requirement (supersedes older provisional card language):** **O3-10 B + hardware:** versioned reference backend contract must support multicore CPU and **prioritized NVIDIA CUDA** in Windows/Linux, with an independently compiled **CUDA 12.x / `sm_61` Pascal** path for **GTX1080** (owner required). CUDA13 cannot be the sole toolchain. `AG-M6D-08` owns tested Pascal kernels. No modern GPU-only tensor assumptions; honest CPU fallback and numerical precision/VRAM policy. See [binding O3 decisions](../decisions/USER-APPROVED-O3-IMPLEMENTATION-DECISIONS.md) and [remaining verification](../decisions/OPEN-VERIFICATION-AFTER-O3-APPROVAL.md).
 
@@ -543,16 +543,18 @@
 **Required references:** [19](../19-scenario-coverage-and-presets.md), [21](../21-adjustable-fidelity-multizone-reference-simulation.md), [27](../27-high-fidelity-experiment-orchestration.md), [28](../28-shared-realtime-surrogates-and-calibration.md).
 **Acceptance checklist — AG-M0-16** (all unchecked until verified):
 
-- [ ] **Scoped deliverable and dependencies:** implemented within owned files, using accepted versioned contracts and actual prerequisite evidence.
+- [x] **Scoped deliverable and dependencies:** implemented within owned files, using accepted versioned contracts and actual prerequisite evidence.
 - [x] Valid one-part and part-set manifest roundtrip
 - [x] invalid component ID or undeclared extra change rejected.
 - [x] Commit tests/fixtures and an [agent handoff report](../30-agent-handoff-contracts-and-decisions.md#6-required-completion-report-from-each-agent).
 - [x] **Positive-path test/fixture:** passes with recorded command and actual result.
 - [x] **Negative/invalid-path test/fixture:** passes with recorded command and actual result.
 - [x] **CI + artifacts:** applicable tests/checks actually executed and passed; trace/screenshots/fixtures and completion report recorded (or status remains BLOCKED).
-- [ ] **Approval and verified merge:** project owner personally reviewed and merged **OR** verified authorized AI integrator reviewed and merged; required CI/branch checks, owner-only ADR/API/security decisions and a real merge are verified. Record PR, merge actor/SHA and evidence; owner needs no separate GitHub review or Markdown edit.
+- [x] **Approval and verified merge:** project owner personally reviewed and merged **OR** verified authorized AI integrator reviewed and merged; required CI/branch checks, owner-only ADR/API/security decisions and a real merge are verified. Record PR, merge actor/SHA and evidence; owner needs no separate GitHub review or Markdown edit.
 
-**Verified evidence:** [PR #25](https://github.com/ENOS-JASON/sound-generator/pull/25), [passing CI 46686270972](https://github.com/ENOS-JASON/sound-generator/actions/runs/46686270972) at `ac72880ce797ecceb8f1dba7507f1df37bcd6979`: `npm run check` passed 98/98 tests (including all five experiment fixtures), typecheck, lint, format and build; static and Chromium HTTPS smoke passed. Artifact `15509196143`. See [handoff](reports/AG-M0-16.md). Scope and approval remain unchecked pending owner review of proposed ADR-007 and the explicitly requested widget drag regression fix; no COMPLETE or roadmap promotion before verified merge.
+**Verified evidence:** [PR #25](https://github.com/ENOS-JASON/sound-generator/pull/25), [passing CI 46686270972](https://github.com/ENOS-JASON/sound-generator/actions/runs/46686270972) at `ac72880ce797ecceb8f1dba7507f1df37bcd6979`: `npm run check` passed 98/98 tests (including all five experiment fixtures), typecheck, lint, format and build; static and Chromium HTTPS smoke passed. Artifact `15509196143`. See [handoff](reports/AG-M0-16.md). Historical pre-merge evidence; final verification below.
+
+**Post-merge reconciliation (2026-12-01):** Owner-authorized [PR #25](https://github.com/ENOS-JASON/sound-generator/pull/25) was merged by `ENOS-JASON` on 2026-12-01 at `aafc42a3614d6c6a18be10b506050d890a435fba`. Final [PR CI 46686523623](https://github.com/ENOS-JASON/sound-generator/actions/runs/46686523623) on `33508675cb371af9c6e12cd7d92384be58e07bcd` passed 98/98 tests, strict typecheck, lint, formatting, build and Chromium HTTPS smoke, including the widget drag regression. Prerequisites AG-M0-03, AG-M0-04 and AG-M0-08 are complete on main; [ADR-007](../decisions/ADR-007-reference-compute-boundary.md) is accepted. All criteria for this contract-only card are satisfied; physical backend implementation and CUDA/Windows/Linux hardware verification remain downstream. G0-A is not claimed complete.
 
 ### AG-M0-17
 
