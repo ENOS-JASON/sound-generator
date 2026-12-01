@@ -21,6 +21,7 @@ export async function verifyCapabilitiesBrowser(
   const sampleRate = await evaluate(audioStatus + '.textContent.trim()');
   assert.match(sampleRate, /\d+ Hz/);
 
+  await call('Page.enable');
   const { identifier } = await call('Page.addScriptToEvaluateOnNewDocument', {
     source: `(() => {
       const noCanvas = location.search.includes('noCanvas');
@@ -51,10 +52,12 @@ export async function verifyCapabilitiesBrowser(
       Object.defineProperty(window, 'AudioContext', {
         value: noCanvas ? undefined : MockAudio, configurable: true,
       });
+      window.__capabilityMock = noCanvas ? 'noCanvas' : 'mock';
     })()`,
   });
   try {
     await call('Page.navigate', { url: path + '?capability=mock#/drive' });
+    await waitFor(() => evaluate("window.__capabilityMock === 'mock'"));
     await waitFor(async () => (await readAudio()) === 'locked');
     assert.equal(await readMode(), '2d');
     assert.equal(await readAudio(), 'locked');
@@ -64,14 +67,18 @@ export async function verifyCapabilitiesBrowser(
       return {
         hidden: canvas.hidden,
         alpha: canvas.getContext('2d').getImageData(0, 0, 1, 1).data[3],
-        webglUnavailable: document.querySelector('.capability-panel').textContent.includes('WebGL unavailable'),
+        webgl: document.querySelector('#capability-webgl-status').textContent.trim(),
+        mock: window.__capabilityMock,
+        probe: document.createElement('canvas').getContext('webgl') === null,
         hash: location.hash,
       };
     })()`);
     assert.equal(preview.hash, '#/drive');
     assert.equal(preview.hidden, false, JSON.stringify(preview));
     assert.ok(preview.alpha > 0, JSON.stringify(preview));
-    assert.equal(preview.webglUnavailable, true, JSON.stringify(preview));
+    assert.equal(preview.mock, 'mock');
+    assert.equal(preview.probe, true, JSON.stringify(preview));
+    assert.equal(preview.webgl, 'WebGL unavailable', JSON.stringify(preview));
     await evaluate('window.__denyAudio = true; true');
     await clickAudio();
     await waitFor(async () => (await readAudio()) === 'error');
@@ -92,6 +99,7 @@ export async function verifyCapabilitiesBrowser(
     assert.equal(await readAudio(), 'running');
 
     await call('Page.navigate', { url: path + '?capability=noCanvas#/drive' });
+    await waitFor(() => evaluate("window.__capabilityMock === 'noCanvas'"));
     await waitFor(async () => (await readAudio()) === 'unavailable');
     assert.equal(await readMode(), 'telemetry');
     await evaluate("location.hash = '#/diagnostics'; true");

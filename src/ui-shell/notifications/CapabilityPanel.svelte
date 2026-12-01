@@ -69,7 +69,8 @@
       <span id="capability-render-mode" data-mode={renderMode}>
         {renderLabel}
       </span>
-      · {webglLabel} · <a href="#/diagnostics">Open telemetry</a>
+      · <span id="capability-webgl-status">{webglLabel}</span> ·
+      <a href="#/diagnostics">Open telemetry</a>
     </p>
     <p>
       <strong>Audio:</strong>
