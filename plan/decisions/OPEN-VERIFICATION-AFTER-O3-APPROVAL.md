@@ -4,7 +4,7 @@
 
 | Verification ID | Binding choice | Required evidence or narrower unapproved detail | Accountable cards | Blocking acceptance |
 |---|---|---|---|---|
-| **V4-01** | O3-01 one primary dev desktop | Owner-reported **Windows 11 / i9-10900KF / 32 GB / GTX1080**, on-device **NVIDIA driver 582.78**, CUDA API **13.0**; collect browser builds and reproducible Worklet-vs-Worker same-I4 benchmark; present final solver owner to owner for approval | `AG-M0-10` | ADR-001 |
+| **V4-01** | O3-01 one primary dev desktop | **Ownership decision accepted 2026-12-01:** eight full same-I4 desktop comparisons on Windows 11 / i9-10900KF / 32 GB / GTX1080, Chrome user agent 158.0.0.0, reported NVIDIA driver 582.78. Worker-owned physics, AudioWorklet-owned audio. Remaining: buffer starvation (512 frames in two Worker-first runs), Worklet compute/jitter, CPU/memory/GC, direct transport/control latency, controlled visibility/suspension and device underrun/representative load/browser evidence. | `AG-M0-10` remaining performance criterion; `AG-M1-01`, `AG-M2-01/04/05`, `AG-M8-01/05` | [ADR-001 accepted](ADR-001-physics-audio-ownership.md); performance validation remains open |
 | **V4-02** | O3-02 AI may merge routine PR under rules | Actual GitHub API installation/identity, scoped review + merge permission, branch protection, required CI checks, audit trail, owner-approved enforcement rules, independent/self-review defense and escalation tests; no credential assumptions | `AG-M0-19` | AI-assisted merge activation / G8 |
 | **V4-03** | O3-03 selected IndexedDB dataset classes | Schema/migration/quota/last-good recovery plus capped recent debug channels, storage disabled and ZIP snapshot tests | `AG-M0-18`, `AG-M3-11` | G0-B/G3 |
 | **V4-04** | O3-04 agents propose generic I4 values | Two quantitative physical vehicle examples with justification and acceptance tests **submitted for owner approval before publishing as defaults** | `AG-M1-12` | G1 presets |
@@ -33,6 +33,6 @@
 
 **Conditional AI routine merging is now owner-approved** (O3-02 B), but active autonomous merging remains **blocked** until audited access/branch rules and exact approved merge policy exist. **Mandatory owner escalation** applies to major ADRs **and changed public/shared TS contracts/module ownership** (O3-15 B). Regular dependency changes that do not cross these boundaries need not escalate unless security/privilege/rights are affected.
 
-The project owner also retains approval of the **final Worklet-vs-Worker solver placement**, actual first I4 presets and proposed mid-range reference machine. All other specific implementation choices may be made by assigned agents inside frozen contracts or surfaced as ADRs when material.
+The project owner approved the final Worklet-vs-Worker solver placement on 2026-12-01 ([ADR-001](ADR-001-physics-audio-ownership.md)); actual first I4 presets and the proposed mid-range reference machine still require owner approval. All other specific implementation choices may be made by assigned agents inside frozen contracts or surfaced as ADRs when material.
 
 **Do not say these 15 selections are open.** They have been decided. Only concrete subchoices, verification and implementation are outstanding.
