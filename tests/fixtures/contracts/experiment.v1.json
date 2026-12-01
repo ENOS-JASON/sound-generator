@@ -18,15 +18,9 @@
   "initialState": {
     "speedRadiansPerSecond": 0
   },
-  "seeds": [
-    42,
-    43
-  ],
+  "seeds": [42, 43],
   "capture": {
-    "metrics": [
-      "torque",
-      "mass-flow"
-    ],
+    "metrics": ["torque", "mass-flow"],
     "clock": "simulation-tick"
   },
   "gates": {

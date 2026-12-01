@@ -122,7 +122,8 @@ function record(value: unknown): value is Record<string, unknown> {
 function exactKeys(value: unknown, expected: readonly string[]): void {
   ensure(record(value), 'expected object');
   ensure(
-    Object.keys(value).sort().join('|') === [...expected].sort().join('|'),
+    Object.keys(value).length === expected.length &&
+      expected.every((key) => Object.hasOwn(value, key)),
     'unknown or missing field',
   );
 }
@@ -133,12 +134,8 @@ function identifier(value: unknown): void {
   );
 }
 function integer(value: unknown, minimum: number): void {
-  ensure(
-    typeof value === 'number' &&
-      Number.isSafeInteger(value) &&
-      value >= minimum,
-    'invalid integer',
-  );
+  ensure(typeof value === 'number', 'invalid integer');
+  ensure(Number.isSafeInteger(value) && value >= minimum, 'invalid integer');
 }
 function nonempty(value: unknown): void {
   ensure(typeof value === 'string' && value.length > 0, 'missing identity');
@@ -154,28 +151,19 @@ export function canonicalExperimentJson(value: unknown, depth = 0): string {
     return JSON.stringify(value);
   }
   if (Array.isArray(value)) {
-    return (
-      '[' +
-      Array.from(value, (item: unknown) =>
-        canonicalExperimentJson(item, depth + 1),
-      ).join(',') +
-      ']'
-    );
+    const items = Array.from(value, (item: unknown) => {
+      return canonicalExperimentJson(item, depth + 1);
+    });
+    return '[' + items.join(',') + ']';
   }
   ensure(record(value), 'expected plain JSON data');
-  return (
-    '{' +
-    Object.keys(value)
-      .sort()
-      .map(
-        (key) =>
-          JSON.stringify(key) +
-          ':' +
-          canonicalExperimentJson(value[key], depth + 1),
-      )
-      .join(',') +
-    '}'
-  );
+  const entries = Object.keys(value)
+    .sort()
+    .map((key) => {
+      const content = canonicalExperimentJson(value[key], depth + 1);
+      return JSON.stringify(key) + ':' + content;
+    });
+  return '{' + entries.join(',') + '}';
 }
 function equal(a: unknown, b: unknown): boolean {
   return canonicalExperimentJson(a) === canonicalExperimentJson(b);
@@ -200,8 +188,9 @@ export function validateReferenceManifest(
   ensure(manifest.schemaVersion === EXPERIMENT_VERSION, 'manifest version');
   ensure(record(manifest.graph), 'missing graph');
   const graphKeys = ['schemaVersion', 'components', 'links'];
-  if (Object.hasOwn(manifest.graph, 'requiredPaths'))
+  if (Object.hasOwn(manifest.graph, 'requiredPaths')) {
     graphKeys.push('requiredPaths');
+  }
   exactKeys(manifest.graph, graphKeys);
   validatePortGraph(manifest.graph, registry);
   exactKeys(
@@ -233,8 +222,11 @@ export function validateReferenceManifest(
   canonicalExperimentJson(manifest);
 }
 
-function snapshot(manifest: ReferenceManifestV1, id: string): PartSnapshot | null {
-  const node = manifest.graph.components.find((component) => component.id === id);
+function snapshot(
+  manifest: ReferenceManifestV1,
+  id: string,
+): PartSnapshot | null {
+  const node = manifest.graph.components.find((node) => node.id === id);
   if (!node) return null;
   const part = manifest.parts[id];
   ensure(part, 'missing part metadata');
@@ -256,13 +248,19 @@ export function diffReferenceManifests(
 ): ManifestDiffV1 {
   validateReferenceManifest(baseline, registry);
   validateReferenceManifest(variant, registry);
-  const ids = [...new Set([...Object.keys(baseline.parts), ...Object.keys(variant.parts)])].sort();
+  const ids = new Set([
+    ...Object.keys(baseline.parts),
+    ...Object.keys(variant.parts),
+  ]);
+  const sortedIds = [...ids].sort();
   const parts: PartChangeV1[] = [];
-  for (const componentId of ids) {
+  for (const componentId of sortedIds) {
     const before = snapshot(baseline, componentId);
     const after = snapshot(variant, componentId);
     const changed = paths(before, after).sort();
-    if (changed.length) parts.push({ componentId, paths: changed, before, after });
+    if (changed.length) {
+      parts.push({ componentId, paths: changed, before, after });
+    }
   }
   const before = topology(baseline);
   const after = topology(variant);
@@ -311,8 +309,14 @@ export function validateExperiment(
       paired.orderedSteps.every(record),
     'missing scenario steps',
   );
-  for (const data of [paired.environment, paired.initialState, paired.capture, paired.gates])
+  for (const data of [
+    paired.environment,
+    paired.initialState,
+    paired.capture,
+    paired.gates,
+  ]) {
     ensure(record(data), 'expected paired metadata object');
+  }
   ensure(
     Array.isArray(paired.seeds) && paired.seeds.length > 0,
     'missing paired seeds',
@@ -350,7 +354,7 @@ export function validateExperiment(
         (variation.kind === 'part-set' && realized.parts.length >= 2),
       'invalid one-part or part-set scope',
     );
-    ensure(equal(variation.declared, realized), 'undeclared or incorrect change');
+    ensure(equal(variation.declared, realized), 'undeclared or wrong change');
     if (variation.kind === 'one-part') {
       // Rewiring is explicit; links between two untouched parts cannot change.
       const changed = realized.parts[0]?.componentId;
@@ -376,7 +380,8 @@ export function encodeExperiment(
 ): string {
   validateExperiment(definition, registry);
   const json = canonicalExperimentJson(definition);
-  ensure(new TextEncoder().encode(json).length <= MAX_EXPERIMENT_JSON_BYTES, 'experiment size limit');
+  const bytes = new TextEncoder().encode(json).length;
+  ensure(bytes <= MAX_EXPERIMENT_JSON_BYTES, 'experiment size limit');
   return json;
 }
 
@@ -384,7 +389,8 @@ export function decodeExperiment(
   json: string,
   registry: CapabilityRegistry,
 ): ExperimentDefinitionV1 {
-  ensure(new TextEncoder().encode(json).length <= MAX_EXPERIMENT_JSON_BYTES, 'experiment size limit');
+  const bytes = new TextEncoder().encode(json).length;
+  ensure(bytes <= MAX_EXPERIMENT_JSON_BYTES, 'experiment size limit');
   const definition = JSON.parse(json) as ExperimentDefinitionV1;
   validateExperiment(definition, registry);
   return definition;
@@ -439,7 +445,10 @@ export interface ReferenceBackendRequestV1 {
 }
 
 export type BackendSelectionV1 =
-  | { readonly status: 'selected'; readonly backend: ReferenceBackendCapabilityV1 }
+  | {
+      readonly status: 'selected';
+      readonly backend: ReferenceBackendCapabilityV1;
+    }
   | {
       readonly status: 'cpu-fallback';
       readonly backend: ReferenceBackendCapabilityV1;
@@ -462,15 +471,13 @@ export function selectReferenceBackend(
       !candidate.tiers.includes(request.tier)
     )
       return false;
-    if (
-      candidate.kind === 'cuda' &&
-      (!candidate.cuda ||
-        !candidate.driverVersion ||
-        !candidate.cuda.compiledTargets.includes(candidate.cuda.computeCapability) ||
-        (candidate.cuda.computeCapability === 'sm_61' &&
-          candidate.cuda.toolkitMajor !== 12))
-    )
-      return false;
+    if (candidate.kind === 'cuda') {
+      const cuda = candidate.cuda;
+      if (!cuda || !candidate.driverVersion) return false;
+      if (!cuda.compiledTargets.includes(cuda.computeCapability)) return false;
+      if (cuda.computeCapability === 'sm_61' && cuda.toolkitMajor !== 12)
+        return false;
+    }
     return (
       candidate.resources.threads >= request.resources.threads &&
       candidate.resources.ramBytes >= request.resources.ramBytes &&
@@ -481,10 +488,11 @@ export function selectReferenceBackend(
     );
   };
   const preferred = candidates.find(
-    (candidate) => candidate.kind === request.preferredKind && compatible(candidate),
+    (candidate) =>
+      candidate.kind === request.preferredKind && compatible(candidate),
   );
   if (preferred) return { status: 'selected', backend: preferred };
-  const reason = 'requested backend cannot satisfy platform, precision, solver or resource requirements';
+  const reason = 'backend cannot meet platform, precision, solver or budgets';
   if (request.allowCpuFallback && request.preferredKind !== 'cpu') {
     const cpu = candidates.find(
       (candidate) => candidate.kind === 'cpu' && compatible(candidate),

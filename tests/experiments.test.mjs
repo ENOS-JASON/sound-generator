@@ -11,13 +11,10 @@ import {
   selectReferenceBackend,
 } from '../src/contracts/experiments/index.ts';
 
-const fixture = (name) =>
-  JSON.parse(
-    readFileSync(
-      new URL('./fixtures/contracts/' + name, import.meta.url),
-      'utf8',
-    ),
-  );
+const fixture = (name) => {
+  const url = new URL('./fixtures/contracts/' + name, import.meta.url);
+  return JSON.parse(readFileSync(url, 'utf8'));
+};
 const graph = fixture('port-graph.v1.json');
 const seed = fixture('experiment.v1.json');
 function registry() {
@@ -95,7 +92,7 @@ function addVariation(study, ids, reg) {
   });
 }
 
-test('one-part and part-set manifests roundtrip with exact paired seeds', async () => {
+test('one-part and part-set roundtrip with paired seeds', async () => {
   const reg = registry();
   const study = definition();
   addVariation(study, ['intake'], reg);
@@ -119,7 +116,7 @@ test('one-part and part-set manifests roundtrip with exact paired seeds', async 
   );
 });
 
-test('unknown components, undeclared changes and false one-part claims fail', () => {
+test('unknown parts, undeclared edits and false scope fail', () => {
   const reg = registry();
   const study = definition();
   addVariation(study, ['intake'], reg);
@@ -149,7 +146,8 @@ test('invalid port graph and unrelated topology changes are rejected', () => {
   assert.throws(() => encodeExperiment(study, reg), /orphan/);
   variant.manifest.graph.links[0].from.componentId = 'engine';
   variant.manifest.graph.links[0].id = 'new-shaft-link';
-  variant.declared = diffReferenceManifests(study.baseline, variant.manifest, reg);
+  const baseline = study.baseline;
+  variant.declared = diffReferenceManifests(baseline, variant.manifest, reg);
   assert.throws(() => encodeExperiment(study, reg), /unrelated/);
 });
 
@@ -216,12 +214,13 @@ test('Windows/Linux CUDA12 Pascal metadata and explicit CPU fallback', () => {
     assert.ok(fallback.reason);
     gpu.cuda.toolkitMajor = 12;
     gpu.precisions = ['float32'];
-    assert.equal(selectReferenceBackend(request, [cpu, gpu]).status, 'cpu-fallback');
-    assert.equal(
-      selectReferenceBackend({ ...request, allowCpuFallback: false }, [cpu, gpu]).status,
-      'unavailable',
-    );
+    const selected = selectReferenceBackend(request, [cpu, gpu]);
+    assert.equal(selected.status, 'cpu-fallback');
+    const strict = { ...request, allowCpuFallback: false };
+    const unavailable = selectReferenceBackend(strict, [cpu, gpu]);
+    assert.equal(unavailable.status, 'unavailable');
     cpu.available = false;
-    assert.equal(selectReferenceBackend(request, [cpu, gpu]).status, 'unavailable');
+    const noBackend = selectReferenceBackend(request, [cpu, gpu]);
+    assert.equal(noBackend.status, 'unavailable');
   }
 });
