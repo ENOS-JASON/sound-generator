@@ -38,34 +38,90 @@ export async function verifyWidgetsBrowser(call, evaluate, waitFor) {
       return node?.closest('[data-widget]')?.dataset.widget;
     })()`);
     assert.equal(hit, id);
-    await call('Input.dispatchMouseEvent', {
-      type: 'mouseMoved',
-      ...handle,
-    });
-    await call('Input.dispatchMouseEvent', {
-      type: 'mousePressed',
-      button: 'left',
-      buttons: 1,
-      clickCount: 1,
-      ...handle,
-    });
-    const target = { x: handle.x + dx, y: handle.y + dy };
-    await call('Input.dispatchMouseEvent', {
-      type: 'mouseMoved',
-      buttons: 1,
-      ...target,
-    });
-    await call('Input.dispatchMouseEvent', {
-      type: 'mouseReleased',
-      button: 'left',
-      clickCount: 1,
-      ...target,
-    });
-    const moved = await waitFor(async () => {
-      const current = await placement(id);
-      return current.x > before.x && current.y > before.y ? current : null;
-    });
-    return moved;
+    // Record actual input delivery, not synthetic pointer events.
+    await evaluate(`(() => {
+      const trace = [];
+      window.__widgetDragTrace = trace;
+      const events = [
+        'pointerdown', 'gotpointercapture', 'pointermove',
+        'pointerup', 'pointercancel', 'lostpointercapture',
+      ];
+      const listener = (event) => {
+        trace.push({
+          type: event.type,
+          x: event.clientX,
+          y: event.clientY,
+          buttons: event.buttons,
+          widget: event.target.closest?.('[data-widget]')?.dataset.widget,
+        });
+      };
+      events.forEach((type) => window.addEventListener(type, listener, true));
+      window.__stopWidgetDragTrace = () => {
+        events.forEach((type) => window.removeEventListener(type, listener, true));
+      };
+    })()`);
+    let target = handle;
+    try {
+      await call('Input.dispatchMouseEvent', {
+        type: 'mouseMoved',
+        ...handle,
+      });
+      await call('Input.dispatchMouseEvent', {
+        type: 'mousePressed',
+        button: 'left',
+        buttons: 1,
+        clickCount: 1,
+        ...handle,
+      });
+      await waitFor(() =>
+        evaluate(`window.__widgetDragTrace.some(
+          (event) => event.type === 'pointerdown' && event.widget === '${id}'
+        )`),
+      );
+      // Keep the mouse pressed until the browser has actually rendered each
+      // move. CDP acknowledgements alone do not establish event delivery.
+      for (const fraction of [0.5, 1]) {
+        target = {
+          x: handle.x + dx * fraction,
+          y: handle.y + dy * fraction,
+        };
+        await call('Input.dispatchMouseEvent', {
+          type: 'mouseMoved',
+          buttons: 1,
+          ...target,
+        });
+        await waitFor(async () => {
+          const current = await placement(id);
+          return (
+            current.x === before.x + dx * fraction &&
+            current.y === before.y + dy * fraction
+          );
+        });
+      }
+      await call('Input.dispatchMouseEvent', {
+        type: 'mouseReleased',
+        button: 'left',
+        buttons: 0,
+        clickCount: 1,
+        ...target,
+      });
+      await waitFor(() =>
+        evaluate(`window.__widgetDragTrace.some(
+          (event) => event.type === 'pointerup'
+        )`),
+      );
+      const moved = await placement(id);
+      assert.deepEqual(moved, { x: before.x + dx, y: before.y + dy });
+      return moved;
+    } catch (error) {
+      const trace = await evaluate('window.__widgetDragTrace');
+      const actual = await placement(id);
+      const evidence = { id, before, target, actual, trace };
+      console.error('Widget drag failure', JSON.stringify(evidence));
+      throw error;
+    } finally {
+      await evaluate('window.__stopWidgetDragTrace()');
+    }
   }
 
   function rpmVisible() {
