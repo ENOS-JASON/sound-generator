@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "benchmark": "AG-M0-10-synthetic-i4-v1",
+  "measuredAt": "2026-12-01T18:57:44.410Z",
+  "smoke": false,
+  "hardwareNotes": "Windows 11, Intel Core i9-10900KF, 32 GB RAM, NVIDIA GTX 1080 8 GB, NVIDIA driver 582.78.",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "platform": "Win32",
+  "logicalProcessors": 16,
+  "sampleRate": 44100,
+  "playbackScale": 0.1,
+  "simulationSeconds": 3,
+  "totalFrames": 1323000,
+  "quantumFrames": 128,
+  "workerLookaheadBlocks": 4,
+  "baseLatencySeconds": 0.01,
+  "outputLatencySeconds": 0.04,
+  "equivalent": true,
+  "results": [
+    {
+      "owner": "worklet",
+      "summary": {
+        "hash": 361148396,
+        "eventCount": 82,
+        "clock": {
+          "runId": "mock-i4",
+          "simulationTick": 3000,
+          "simulationTimeSeconds": 3,
+          "sampleFrame": 1323000,
+          "sampleRate": 44100,
+          "crankAngleRadians": 248.54854264992136,
+          "playbackScale": 0.1,
+          "paused": false,
+          "slowMotionAudioMode": "physical",
+          "phaseNumerator": 0,
+          "phaseDenominator": 44100000000
+        },
+        "state": {
+          "angularSpeed": 135.89102937885463,
+          "crankAngleRadians": 248.54854264992136
+        }
+      },
+      "blocks": 10336,
+      "audioFrames": 1323008,
+      "renderedFrames": 1323008,
+      "underrunFrames": 0,
+      "audioFrameGapCount": 0,
+      "pcmHash": 1115012407,
+      "solverCompute": {
+        "count": 0,
+        "meanMs": null,
+        "p95Ms": null,
+        "maxMs": null
+      },
+      "callbackJitter": {
+        "count": 0,
+        "meanMs": null,
+        "p95Ms": null,
+        "maxMs": null
+      },
+      "workerRoundTrip": {
+        "count": 0,
+        "meanMs": null,
+        "p95Ms": null,
+        "maxMs": null
+      },
+      "startupMs": 1.5,
+      "mainElapsedMs": 30018.199999809265,
+      "mainToSolverPing": {
+        "count": 120,
+        "meanMs": 0.25833329757054646,
+        "p95Ms": 0.5,
+        "maxMs": 0.6000003814697266
+      },
+      "unansweredPings": 0,
+      "hiddenDuringRun": false,
+      "suspendedDuringRun": false
+    },
+    {
+      "owner": "worker",
+      "summary": {
+        "hash": 361148396,
+        "eventCount": 82,
+        "clock": {
+          "runId": "mock-i4",
+          "simulationTick": 3000,
+          "simulationTimeSeconds": 3,
+          "sampleFrame": 1323000,
+          "sampleRate": 44100,
+          "crankAngleRadians": 248.54854264992136,
+          "playbackScale": 0.1,
+          "paused": false,
+          "slowMotionAudioMode": "physical",
+          "phaseNumerator": 0,
+          "phaseDenominator": 44100000000
+        },
+        "state": {
+          "angularSpeed": 135.89102937885463,
+          "crankAngleRadians": 248.54854264992136
+        }
+      },
+      "blocks": 10336,
+      "audioFrames": 1323008,
+      "renderedFrames": 1323008,
+      "underrunFrames": 0,
+      "audioFrameGapCount": 0,
+      "pcmHash": 1115012407,
+      "solverCompute": {
+        "count": 10336,
+        "meanMs": 0.007082042448660906,
+        "p95Ms": 0.09999990463256836,
+        "maxMs": 0.3000001907348633
+      },
+      "callbackJitter": {
+        "count": 0,
+        "meanMs": null,
+        "p95Ms": null,
+        "maxMs": null
+      },
+      "workerRoundTrip": {
+        "count": 0,
+        "meanMs": null,
+        "p95Ms": null,
+        "maxMs": null
+      },
+      "startupMs": 14.400000095367432,
+      "mainElapsedMs": 29995.599999904633,
+      "mainToSolverPing": {
+        "count": 119,
+        "meanMs": 0.1714286243214327,
+        "p95Ms": 0.3000001907348633,
+        "maxMs": 0.5
+      },
+      "unansweredPings": 0,
+      "hiddenDuringRun": false,
+      "suspendedDuringRun": false
+    }
+  ]
+}

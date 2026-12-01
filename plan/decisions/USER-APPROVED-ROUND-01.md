@@ -48,3 +48,5 @@ Benchmark with equivalent deterministic I4/starter/clutch/manual/load mock or fi
 > 5. How far should the highest-fidelity physics go?: B — Design for eventual real 3D CFD, advanced combustion chemistry and material simulation  
 > 6. What technologies can the offline training engine use?: C — Allow native CPU, GPU and other computational backends where appropriate  
 > 7. How should slow-motion audio behave?: C — Support both modes with a switch
+
+**2026-12-01 decision reconciliation:** [ADR-001](ADR-001-physics-audio-ownership.md) is accepted after eight full primary-desktop comparisons and explicit owner approval. The Worker owns authoritative physics/clock/events, and AudioWorklet owns synthesis/DSP/output. Historical references above to the pending desktop comparison or solver ownership selection are superseded. Live integration and the documented missing performance measurements remain unverified; no fixture or milestone completion is inferred.

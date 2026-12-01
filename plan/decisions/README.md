@@ -18,19 +18,19 @@ See [agent contracts and working proposals](../30-agent-handoff-contracts-and-de
 
 **Round 2: 9/9 approved.** [Decision record](USER-APPROVED-ROUND-02.md), [historical questions](OPEN-QUESTIONS-ROUND-02.md). **Round 1: 7/7 approved.** [Decision record](USER-APPROVED-ROUND-01.md).
 
-**Technical verification still open:** [Post-O3 verification register](OPEN-VERIFICATION-AFTER-O3-APPROVAL.md). Specific physical solver placement after benchmarking, proposed preset parameters and reference hardware for owner approval, trim bounds, actual measurements/licenses, localhost security, IndexedDB thresholds, and the **authorized AI bot identity/GitHub permissions** need implementation or evidence. **AI routine merging is conditionally approved** as a policy; actual merge rights are not yet configured or validated.
+**Technical verification still open:** [Post-O3 verification register](OPEN-VERIFICATION-AFTER-O3-APPROVAL.md). Representative production physics/audio performance and transport validation (ADR-001 ownership is accepted), proposed preset parameters and reference hardware for owner approval, trim bounds, actual measurements/licenses, localhost security, IndexedDB thresholds, and the **authorized AI bot identity/GitHub permissions** need implementation or evidence. **AI routine merging is conditionally approved** as a policy; actual merge rights are not yet configured or validated.
 
 ## Round 1 status summary
 
 - **Approved:** major architecture decisions require project-owner approval; Svelte + Vite; first complete I4 gasoline starter/manual/load vertical slice; eventual actual 3D CFD, chemistry and material simulation support; native CPU/GPU/other offline numerical backends allowed; both slow-motion audio modes with a switch.
-- **Not yet decided:** AudioWorklet vs Worker ownership must be **benchmarked first and then returned to the owner for selection**; neither is the default winner.
+- **Accepted (2026-12-01):** [ADR-001](ADR-001-physics-audio-ownership.md) selects Worker-owned authoritative physics and AudioWorklet-owned sound after owner review of eight desktop comparisons. Performance and live transport validation remain open.
 - **Round 2 resolved:** hash routing, physical slow-motion audio default, two I4 controller modes, Windows/Linux, desktop browser coverage, ZIP export, measured validation where available and CI+integrator reviews. **Round 3 additionally approved:** factory carb initial selection, two editable examples, 30/60 reference FPS targets, expert trims, four listening perspectives, license-verified bundled measurements, local compute GUI, IndexedDB autosave and **dedicated AI integrator**. Its specific hosting/identity/GitHub privileges remain **NON VALIDATED**, as do physical/preset numeric parameters and tooling.
 
 ## Pending decisions and suggested owners
 
 | ADR | Decision to freeze | Assigned owner |
 |---|---|---|
-| ADR-001 | **Benchmark Worklet-owned and Worker-owned physics fairly; owner approves the final single owner** (UD-R1-02; open) | **`AG-M0-10` accountable**, `AG-M0-09` consulted |
+| [ADR-001](ADR-001-physics-audio-ownership.md) | **Accepted:** Worker owns authoritative physics/clock/domain events; AudioWorklet owns synthesis/DSP/output (UD-R1-02, O3-01; owner approved 2026-12-01). Remaining performance and transport measurements are open. | `AG-M0-10`; live integration `AG-M1-01`, `AG-M2-01/04/05`; browser/hardware `AG-M8-01/05` |
 | ADR-002 | **Svelte + Vite with hash routes approved** (UD-R1-03, UD-R2-02); store/versions/component library remain open | `AG-M0-01` |
 | ADR-003 | **ACCEPTED** — canonical VehicleDefinition v2 schema and legacy-v1 migration disposition ([owner-merged PR #4](https://github.com/ENOS-JASON/sound-generator/pull/4), merge `7ac235c4f5acf77ecdb701b2cb6011da2b752f72`) | **`AG-M0-03` accountable**, `AG-M0-04` consulted |
 | ADR-004 | Event/command IDs and control-plane aliasing | `AG-M0-09` |
@@ -46,7 +46,7 @@ See [agent contracts and working proposals](../30-agent-handoff-contracts-and-de
 | ADR-014 | **Windows/Linux CLI launches loopback-only local web dashboard**, secure localhost job API, not a desktop bundle nor remote queue (O3-09 B); web toolkit/IPC security implementation open | `AG-M6D-07` |
 | ADR-015 | **Owner-required Intel i9 10th gen + GTX1080 Pascal `sm_61` compatibility**, CUDA12.x `sm_61` build and multicore CPU fallback; official CUDA 13 removes Pascal support. Actual driver/OS/precision hardware testing remains open | `AG-M6D-08`, validated by `AG-M8-05` |
 
-**Owner approval vs ADR acceptance:** the user approved 40 Round 1–3 + O3 choices are binding today. A formal ADR is only marked `Accepted` after its remaining technical details, fixtures/tests and owner approval where major. M0 must not assume a Worklet-owned solver, Vue, or an unapproved storage/compute stack. Svelte + Vite with hash routing and pitch-lowered slowdown default are selected; Svelte version/store, numerical thresholds and physics solver placement remain open.
+**Owner approval vs ADR acceptance:** the user approved 40 Round 1–3 + O3 choices are binding today. A formal ADR is only marked `Accepted` after its remaining technical details, fixtures/tests and owner approval where major. M0 must not assume a Worklet-owned solver, Vue, or an unapproved storage/compute stack. Svelte + Vite with hash routing and pitch-lowered slowdown default are selected; Numerical/performance thresholds remain open; Svelte/version/store and physics solver ownership are covered by accepted ADR-002 and ADR-001.
 
 ## ADR file template
 

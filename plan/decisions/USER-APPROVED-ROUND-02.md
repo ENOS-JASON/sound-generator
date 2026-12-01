@@ -37,3 +37,5 @@
 > R2-Q7: C — Both Windows and Linux, with optional CPU/GPU backends  
 > R2-Q8: B — Desktop Chrome/Chromium, Firefox and Safari  
 > R2-Q9: B — CI and a technical integrator review routine PRs, owner approves major ADRs
+
+**2026-12-01 decision reconciliation:** [ADR-001](ADR-001-physics-audio-ownership.md) is accepted after eight full primary-desktop comparisons and explicit owner approval. The Worker owns authoritative physics/clock/events, and AudioWorklet owns synthesis/DSP/output. Historical references above to the pending desktop comparison or solver ownership selection are superseded. Live integration and the documented missing performance measurements remain unverified; no fixture or milestone completion is inferred.
