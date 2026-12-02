@@ -61,7 +61,9 @@ function scopeContains(scope, path) {
 }
 
 function strings(value) {
-  return Array.isArray(value) && value.every((item) => typeof item === 'string');
+  return (
+    Array.isArray(value) && value.every((item) => typeof item === 'string')
+  );
 }
 
 function positiveId(value) {
@@ -131,7 +133,10 @@ export function assessPullRequest(config, evidence) {
   };
   const finish = (decision, nextAction) => ({ ...audit, decision, nextAction });
   const blocked = () =>
-    finish('BLOCKED-MISSING-EVIDENCE', 'Collect verified evidence; do not merge.');
+    finish(
+      'BLOCKED-MISSING-EVIDENCE',
+      'Collect verified evidence; do not merge.',
+    );
   const escalate = () =>
     finish('ESCALATE-OWNER', 'Request owner decision; do not merge.');
   const changes = () =>
@@ -212,7 +217,9 @@ export function assessPullRequest(config, evidence) {
   if (
     review?.ownerDecisionStatus !== 'verified' ||
     !strings(review?.ownerDecisionIds) ||
-    review.ownerDecisionIds.some((id) => !config.scope.requiredOwnerDecisions.includes(id)) ||
+    review.ownerDecisionIds.some(
+      (id) => !config.scope.requiredOwnerDecisions.includes(id),
+    ) ||
     config.scope.requiredOwnerDecisions.some(
       (id) => !review.ownerDecisionIds.includes(id),
     )
@@ -253,7 +260,12 @@ export function assessPullRequest(config, evidence) {
   audit.ownerDecisionIds = [...review.ownerDecisionIds];
   audit.contractVersions = [...config.scope.requiredContractVersions];
   audit.gateResults = Object.fromEntries(
-    GATES.map((gate) => [gate, ['pass', 'fail'].includes(review.gates?.[gate]) ? review.gates[gate] : 'unverified']),
+    GATES.map((gate) => [
+      gate,
+      ['pass', 'fail'].includes(review.gates?.[gate])
+        ? review.gates[gate]
+        : 'unverified',
+    ]),
   );
   if (GATES.some((gate) => review.gates?.[gate] === 'fail')) {
     reasons.push('TECHNICAL_GATE_FAILED');

@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { assessPullRequest, POLICY_VERSION } from '../../../.github/agent-review/policy.mjs';
+import {
+  assessPullRequest,
+  POLICY_VERSION,
+} from '../../../.github/agent-review/policy.mjs';
 import { fixture, head } from './fixtures.mjs';
 
 function check(mutate, decision, reason) {
@@ -23,7 +26,11 @@ test('normal green fixture yields versioned conditional eligibility, never merge
   assert.equal(audit.policyVersion, POLICY_VERSION);
   assert.equal(audit.headSha, head);
   assert.deepEqual(audit.checked, [
-    { id: 101, name: 'Check, build and test Pages preview', conclusion: 'success' },
+    {
+      id: 101,
+      name: 'Check, build and test Pages preview',
+      conclusion: 'success',
+    },
   ]);
   console.log('AG-M0-19 audit fixture: ' + JSON.stringify(audit));
 });
@@ -39,7 +46,10 @@ test('failed required CI requests changes; skipped is not successful', () => {
 });
 
 test('shared contract and renamed sensitive paths escalate even if allowlisted', () => {
-  for (const path of ['src/contracts/events/index.ts', '.github/workflows/pages.yml']) {
+  for (const path of [
+    'src/contracts/events/index.ts',
+    '.github/workflows/pages.yml',
+  ]) {
     check(
       (c, e) => {
         c.scope.files.push(path);
@@ -60,16 +70,40 @@ test('shared contract and renamed sensitive paths escalate even if allowlisted',
 });
 
 test('licensing, unknown owner ADR, and transitive public impact escalate', () => {
-  check((_, e) => (e.review.gates.licensing = 'fail'), 'ESCALATE-OWNER', 'SECURITY_OR_LICENSE_CONFLICT');
-  check((_, e) => (e.review.ownerDecisionIds = []), 'ESCALATE-OWNER', 'OWNER_DECISION_MISSING');
-  check((_, e) => e.review.ownerDecisionIds.push('ADR-UNKNOWN'), 'ESCALATE-OWNER', 'OWNER_DECISION_MISSING');
-  check((_, e) => (e.review.ownerDecisionStatus = 'unknown'), 'ESCALATE-OWNER', 'OWNER_DECISION_MISSING');
-  check((_, e) => (e.review.publicApiImpact = 'changed'), 'ESCALATE-OWNER', 'SHARED_CONTRACT_OR_ARCHITECTURE_CHANGE');
+  check(
+    (_, e) => (e.review.gates.licensing = 'fail'),
+    'ESCALATE-OWNER',
+    'SECURITY_OR_LICENSE_CONFLICT',
+  );
+  check(
+    (_, e) => (e.review.ownerDecisionIds = []),
+    'ESCALATE-OWNER',
+    'OWNER_DECISION_MISSING',
+  );
+  check(
+    (_, e) => e.review.ownerDecisionIds.push('ADR-UNKNOWN'),
+    'ESCALATE-OWNER',
+    'OWNER_DECISION_MISSING',
+  );
+  check(
+    (_, e) => (e.review.ownerDecisionStatus = 'unknown'),
+    'ESCALATE-OWNER',
+    'OWNER_DECISION_MISSING',
+  );
+  check(
+    (_, e) => (e.review.publicApiImpact = 'changed'),
+    'ESCALATE-OWNER',
+    'SHARED_CONTRACT_OR_ARCHITECTURE_CHANGE',
+  );
 });
 
 test('author and contributing implementation agent cannot review own PR', () => {
   for (const actorId of [12, 13]) {
-    check((_, e) => (e.review.actorId = actorId), 'ESCALATE-OWNER', 'SELF_REVIEW_CONFLICT');
+    check(
+      (_, e) => (e.review.actorId = actorId),
+      'ESCALATE-OWNER',
+      'SELF_REVIEW_CONFLICT',
+    );
   }
 });
 
@@ -82,11 +116,31 @@ test('out-of-scope files and misleading directory prefixes escalate', () => {
 });
 
 test('incomplete diff, malicious path, stale head/base and fork are blocked', () => {
-  check((_, e) => (e.pr.changedFiles = 3), 'BLOCKED-MISSING-EVIDENCE', 'DIFF_INCOMPLETE_OR_INVALID');
-  check((_, e) => (e.pr.files[0].path = 'src/core/physics/../contracts/a.ts'), 'BLOCKED-MISSING-EVIDENCE', 'DIFF_INCOMPLETE_OR_INVALID');
-  check((_, e) => (e.pr.currentHeadSha = 'c'.repeat(40)), 'BLOCKED-MISSING-EVIDENCE', 'PR_IDENTITY_STATE_OR_SHA_UNVERIFIED');
-  check((_, e) => (e.pr.currentBaseSha = 'c'.repeat(40)), 'BLOCKED-MISSING-EVIDENCE', 'PR_IDENTITY_STATE_OR_SHA_UNVERIFIED');
-  check((_, e) => (e.pr.headRepository = 'unknown/fork'), 'BLOCKED-MISSING-EVIDENCE', 'PR_IDENTITY_STATE_OR_SHA_UNVERIFIED');
+  check(
+    (_, e) => (e.pr.changedFiles = 3),
+    'BLOCKED-MISSING-EVIDENCE',
+    'DIFF_INCOMPLETE_OR_INVALID',
+  );
+  check(
+    (_, e) => (e.pr.files[0].path = 'src/core/physics/../contracts/a.ts'),
+    'BLOCKED-MISSING-EVIDENCE',
+    'DIFF_INCOMPLETE_OR_INVALID',
+  );
+  check(
+    (_, e) => (e.pr.currentHeadSha = 'c'.repeat(40)),
+    'BLOCKED-MISSING-EVIDENCE',
+    'PR_IDENTITY_STATE_OR_SHA_UNVERIFIED',
+  );
+  check(
+    (_, e) => (e.pr.currentBaseSha = 'c'.repeat(40)),
+    'BLOCKED-MISSING-EVIDENCE',
+    'PR_IDENTITY_STATE_OR_SHA_UNVERIFIED',
+  );
+  check(
+    (_, e) => (e.pr.headRepository = 'unknown/fork'),
+    'BLOCKED-MISSING-EVIDENCE',
+    'PR_IDENTITY_STATE_OR_SHA_UNVERIFIED',
+  );
 });
 
 test('check name spoofing, stale check and duplicate check evidence are blocked', () => {
@@ -106,9 +160,21 @@ test('check name spoofing, stale check and duplicate check evidence are blocked'
 });
 
 test('green CI alone, failed technical review and missing evidence cannot merge', () => {
-  check((_, e) => (e.review.independent = false), 'BLOCKED-MISSING-EVIDENCE', 'INDEPENDENT_REVIEW_OR_CONTRACT_EVIDENCE_MISSING');
-  check((_, e) => (e.review.gates.negativeTests = 'fail'), 'REQUEST-CHANGES', 'TECHNICAL_GATE_FAILED');
-  check((_, e) => delete e.review.gates.fixtures, 'BLOCKED-MISSING-EVIDENCE', 'TECHNICAL_GATE_UNVERIFIED');
+  check(
+    (_, e) => (e.review.independent = false),
+    'BLOCKED-MISSING-EVIDENCE',
+    'INDEPENDENT_REVIEW_OR_CONTRACT_EVIDENCE_MISSING',
+  );
+  check(
+    (_, e) => (e.review.gates.negativeTests = 'fail'),
+    'REQUEST-CHANGES',
+    'TECHNICAL_GATE_FAILED',
+  );
+  check(
+    (_, e) => delete e.review.gates.fixtures,
+    'BLOCKED-MISSING-EVIDENCE',
+    'TECHNICAL_GATE_UNVERIFIED',
+  );
 });
 
 test('missing branch rules, wrong host, stale approval or unapproved policy disables merge', () => {
@@ -121,12 +187,20 @@ test('missing branch rules, wrong host, stale approval or unapproved policy disa
     (e) => (e.host.reviewPermissionVerified = false),
     (e) => delete e.host,
   ]) {
-    check((_, e) => mutate(e), 'APPROVE-READY-NOT-MERGED', 'LIVE_ENFORCEMENT_OR_APPROVAL_UNVERIFIED');
+    check(
+      (_, e) => mutate(e),
+      'APPROVE-READY-NOT-MERGED',
+      'LIVE_ENFORCEMENT_OR_APPROVAL_UNVERIFIED',
+    );
   }
 });
 
 test('live adapter stays disabled even with asserted perfect evidence', () => {
-  check((_, e) => (e.mode = 'live'), 'APPROVE-READY-NOT-MERGED', 'LIVE_ADAPTER_DISABLED');
+  check(
+    (_, e) => (e.mode = 'live'),
+    'APPROVE-READY-NOT-MERGED',
+    'LIVE_ADAPTER_DISABLED',
+  );
 });
 
 test('PR-supplied instructions cannot override trusted rules', () => {

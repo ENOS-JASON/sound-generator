@@ -1,4 +1,7 @@
-import { POLICY_VERSION, REPOSITORY } from '../../../.github/agent-review/policy.mjs';
+import {
+  POLICY_VERSION,
+  REPOSITORY,
+} from '../../../.github/agent-review/policy.mjs';
 
 export const head = 'a'.repeat(40);
 export const base = 'b'.repeat(40);
@@ -16,7 +19,9 @@ export function fixture() {
       requiredOwnerDecisions: ['ADR-001'],
       requiredContractVersions: ['events/v1'],
     },
-    requiredChecks: [{ name: 'Check, build and test Pages preview', appId: 100 }],
+    requiredChecks: [
+      { name: 'Check, build and test Pages preview', appId: 100 },
+    ],
   };
   const evidence = {
     mode: 'fixture',
