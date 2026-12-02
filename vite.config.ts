@@ -8,6 +8,7 @@ export default defineConfig({
     rolldownOptions: {
       input: {
         main: resolve('index.html'),
+        persistence: resolve('src/persistence/indexeddb/fixture.html'),
         benchmark: resolve('src/testing/mock-solver/benchmark.html'),
         audioDiagnostics: resolve(
           'src/audio/synthetic-worklet/diagnostic.html',

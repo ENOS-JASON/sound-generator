@@ -588,6 +588,8 @@
 - [x] **CI + artifacts:** applicable tests/checks actually executed and passed; trace/screenshots/fixtures and completion report recorded (or status remains BLOCKED).
 - [ ] **Approval and verified merge:** project owner personally reviewed and merged **OR** verified authorized AI integrator reviewed and merged; required CI/branch checks, owner-only ADR/API/security decisions and a real merge are verified. Record PR, merge actor/SHA and evidence; owner needs no separate GitHub review or Markdown edit.
 
+**Post-merge reconciliation (2026-12-02):** PR #26 was verified merged by `ENOS-JASON` at `e1edc678ed27d823904a7fdd7d491d8ba09ca905`; [final CI 46748830924](https://github.com/ENOS-JASON/sound-generator/actions/runs/46748830924) passed on `d4921c885850e0abc5f33e7bf8003bfa7992c99c`, including check/build, static and Chromium HTTPS smoke. Scope and COMPLETE remain unchecked because live integration and the Firefox/Safari matrix remain unverified.
+
 **Implementation submitted:** [PR #26](https://github.com/ENOS-JASON/sound-generator/pull/26), [handoff](reports/AG-M0-17.md). [CI 46748593329](https://github.com/ENOS-JASON/sound-generator/actions/runs/46748593329) passed 101/101 tests, typecheck, lint, formatting, production build and Chromium HTTPS integration at `637de73014480257a856f522906e2e70c56e9c94`; artifact 15541717095. Verified real AudioContext unlock at 44.1 kHz, mocked suspension/retry and graphics fallback, Canvas pixel evidence and telemetry. Owner review pending. ADR-001 ownership accepted; upstream live integration and browser matrix remain unverified. No completion or roadmap promotion.
 
 
@@ -620,6 +622,8 @@
 - [ ] **Negative/invalid-path test/fixture:** passes with recorded command and actual result.
 - [ ] **CI + artifacts:** applicable tests/checks actually executed and passed; trace/screenshots/fixtures and completion report recorded (or status remains BLOCKED).
 - [ ] **Approval and verified merge:** project owner personally reviewed and merged **OR** verified authorized AI integrator reviewed and merged; required CI/branch checks, owner-only ADR/API/security decisions and a real merge are verified. Record PR, merge actor/SHA and evidence; owner needs no separate GitHub review or Markdown edit.
+
+**Implementation handoff:** [AG-M0-18 report](reports/AG-M0-18.md). Tests and owner-only schema decision pending; no acceptance or completion inferred.
 
 ### AG-M0-19
 
