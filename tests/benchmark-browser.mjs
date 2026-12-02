@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { verifyPersistenceBrowser } from './browser/persistence/verify.mjs';
 import { verifyCapabilitiesBrowser } from './capabilities-browser.mjs';
 import { verifyShellBrowser } from './shell-browser.mjs';
 import { verifyWidgetsBrowser } from './widgets-browser.mjs';
@@ -84,6 +85,7 @@ export async function verifyBenchmarkBrowser(chrome, origin, temporary) {
     await verifyShellBrowser(call, evaluate, waitFor, origin);
     await verifyWidgetsBrowser(call, evaluate, waitFor);
     await verifyCapabilitiesBrowser(call, evaluate, waitFor, origin);
+    await verifyPersistenceBrowser(call, evaluate, waitFor, origin);
     const path = '/sound-generator/src/testing/mock-solver/benchmark.html';
     await call('Page.navigate', { url: origin + path + '?smoke' });
     await waitFor(() => evaluate("!!document.querySelector('#run')?.onclick"));
