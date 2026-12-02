@@ -27,6 +27,10 @@ jobs:
           cache: npm
       - name: Install pinned dependencies
         run: npm ci --no-audit --no-fund
+      - name: Temporary pinned formatting diagnostics
+        run: |
+          npx prettier --write src/contracts/persistence/index.ts src/persistence/indexeddb/fixture.ts src/persistence/indexeddb/PersistentWorkspaceStore.ts src/persistence/indexeddb/WorkspaceZip.ts tests/browser/persistence/verify.mjs tests/persistence.test.mjs
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; for (const path of process.argv.slice(1)) console.log("FORMATTED_FILE "+JSON.stringify({path,content:readFileSync(path,"utf8")}))' src/contracts/persistence/index.ts src/persistence/indexeddb/fixture.ts src/persistence/indexeddb/PersistentWorkspaceStore.ts src/persistence/indexeddb/WorkspaceZip.ts tests/browser/persistence/verify.mjs tests/persistence.test.mjs
       - name: Typecheck, lint, format, test and build
         run: npm run check
       - name: Verify Vite Pages asset paths
