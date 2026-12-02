@@ -28,7 +28,12 @@ export async function exportWorkspaceZip(input: unknown): Promise<Blob> {
       sha256: await digest(manifest),
     }),
   );
-  return packStore(new Map([['manifest.json', manifest], ['integrity.json', integrity]]));
+  return packStore(
+    new Map([
+      ['manifest.json', manifest],
+      ['integrity.json', integrity],
+    ]),
+  );
 }
 
 export async function importWorkspaceZip(blob: Blob): Promise<WorkspaceState> {

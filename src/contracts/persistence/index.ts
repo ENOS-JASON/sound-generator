@@ -20,7 +20,10 @@ export interface DisplayUnitPreferences {
   readonly schemaVersion: 1;
   readonly quantityDefaults: Readonly<Partial<Record<QuantityKind, string>>>;
   readonly perStatOverrides: Readonly<
-    Record<string, { readonly quantityKind: QuantityKind; readonly unitId: string }>
+    Record<
+      string,
+      { readonly quantityKind: QuantityKind; readonly unitId: string }
+    >
   >;
 }
 
@@ -40,7 +43,10 @@ export interface WorkspaceState {
   readonly widgets: {
     readonly hidden: boolean;
     readonly placements: Readonly<
-      Record<string, { readonly x: number; readonly y: number; readonly shown: boolean }>
+      Record<
+        string,
+        { readonly x: number; readonly y: number; readonly shown: boolean }
+      >
     >;
   };
   readonly scenarioDraft: ScalarMap;
@@ -150,12 +156,24 @@ export function emptyDisplayUnits(): DisplayUnitPreferences {
 
 export function validateDisplayUnits(input: unknown): DisplayUnitPreferences {
   const prefs = record(input, 'displayUnits');
-  keys(prefs, ['schemaVersion', 'quantityDefaults', 'perStatOverrides'], 'displayUnits');
+  keys(
+    prefs,
+    ['schemaVersion', 'quantityDefaults', 'perStatOverrides'],
+    'displayUnits',
+  );
   if (prefs.schemaVersion !== 1) invalid('unsupported display unit version');
-  for (const [kind, id] of entries(prefs.quantityDefaults, 'quantityDefaults', 32)) {
+  for (const [kind, id] of entries(
+    prefs.quantityDefaults,
+    'quantityDefaults',
+    32,
+  )) {
     unit(kind, id);
   }
-  for (const [, raw] of entries(prefs.perStatOverrides, 'perStatOverrides', 512)) {
+  for (const [, raw] of entries(
+    prefs.perStatOverrides,
+    'perStatOverrides',
+    512,
+  )) {
     const override = record(raw, 'override');
     keys(override, ['quantityKind', 'unitId'], 'override');
     unit(override.quantityKind, override.unitId);
@@ -223,11 +241,16 @@ export function validateWorkspace(input: unknown): WorkspaceState {
   ];
   let value = source;
   if (source.schemaVersion === 0) {
-    keys(source, fields.filter((key) => key !== 'displayUnits'), 'workspace v0');
+    keys(
+      source,
+      fields.filter((key) => key !== 'displayUnits'),
+      'workspace v0',
+    );
     value = { ...source, schemaVersion: 1, displayUnits: emptyDisplayUnits() };
   }
   keys(value, fields, 'workspace');
-  if (value.schemaVersion !== WORKSPACE_VERSION) invalid('unsupported workspace version');
+  if (value.schemaVersion !== WORKSPACE_VERSION)
+    invalid('unsupported workspace version');
   workspaceIdentifier(value.workspaceId);
   validateVehicleDefinitionV2(value.vehicle);
   scalars(value.wizardDraft, 'wizardDraft');
@@ -242,7 +265,11 @@ export function validateWorkspace(input: unknown): WorkspaceState {
     workspaceIdentifier(reference.profileId);
     workspaceIdentifier(reference.revisionId);
   }
-  if (!['cabin', 'engine-bay', 'roadside', 'exhaust'].includes(value.listener as string)) {
+  if (
+    !['cabin', 'engine-bay', 'roadside', 'exhaust'].includes(
+      value.listener as string,
+    )
+  ) {
     invalid('unknown listening perspective');
   }
   const widgets = record(value.widgets, 'widgets');
@@ -255,12 +282,19 @@ export function validateWorkspace(input: unknown): WorkspaceState {
     integer(placement.y);
     boolean(placement.shown);
   }
-  if (!Array.isArray(value.recentDebug) || value.recentDebug.length > MAX_DEBUG_SUMMARIES) {
+  if (
+    !Array.isArray(value.recentDebug) ||
+    value.recentDebug.length > MAX_DEBUG_SUMMARIES
+  ) {
     invalid('recent debug summary limit exceeded');
   }
   for (const raw of value.recentDebug) {
     const summary = record(raw, 'debug summary');
-    keys(summary, ['channelId', 'sampleCount', 'lastTick', 'minSI', 'maxSI', 'lastSI'], 'debug summary');
+    keys(
+      summary,
+      ['channelId', 'sampleCount', 'lastTick', 'minSI', 'maxSI', 'lastSI'],
+      'debug summary',
+    );
     workspaceIdentifier(summary.channelId);
     if (integer(summary.sampleCount) === 0) invalid('empty debug summary');
     integer(summary.lastTick);

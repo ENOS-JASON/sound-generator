@@ -25,7 +25,8 @@ export interface WorkspaceSnapshot {
 }
 
 export interface RecoveryResult {
-  readonly status: 'current' | 'recovered' | 'empty' | 'corrupt' | 'unavailable';
+  readonly status:
+    'current' | 'recovered' | 'empty' | 'corrupt' | 'unavailable';
   readonly workspace: WorkspaceState;
   readonly history: readonly WorkspaceSnapshot[];
   readonly message?: string;
@@ -55,7 +56,9 @@ const MAX_HISTORY_AGE_MS = 365 * 24 * 60 * 60 * 1000;
 const encoder = new TextEncoder();
 
 function message(error: unknown): string {
-  return error instanceof Error ? error.name + ': ' + error.message : String(error);
+  return error instanceof Error
+    ? error.name + ': ' + error.message
+    : String(error);
 }
 
 function boundedInt(value: number, max: number): number {
@@ -70,8 +73,10 @@ function byteSize(snapshot: WorkspaceSnapshot): number {
 }
 
 function envelope(raw: unknown, workspaceId: string) {
-  if (raw === undefined) return { valid: [] as WorkspaceSnapshot[], damaged: false };
-  if (!raw || typeof raw !== 'object') throw new Error('invalid workspace envelope');
+  if (raw === undefined)
+    return { valid: [] as WorkspaceSnapshot[], damaged: false };
+  if (!raw || typeof raw !== 'object')
+    throw new Error('invalid workspace envelope');
   const input = raw as Partial<StoredEnvelope>;
   if (
     input.schemaVersion !== 1 ||
@@ -113,10 +118,15 @@ export class PersistentWorkspaceStore {
   #pending: WorkspaceState | undefined;
   #waiters: ((result: SaveResult) => void)[] = [];
 
-  constructor(factoryState: WorkspaceState, options: WorkspaceStoreOptions = {}) {
+  constructor(
+    factoryState: WorkspaceState,
+    options: WorkspaceStoreOptions = {},
+  ) {
     this.#default = validateWorkspace(factoryState);
     if (this.#default.vehicle.control.kind !== 'mechanical') {
-      throw new RangeError('factory workspace must select mechanical controller');
+      throw new RangeError(
+        'factory workspace must select mechanical controller',
+      );
     }
     this.#lastGood = this.#default;
     this.#databaseName = options.databaseName ?? WORKSPACE_DB_NAME;
@@ -175,7 +185,8 @@ export class PersistentWorkspaceStore {
         let result!: T;
         let failure: unknown;
         tx.oncomplete = () => resolve(result);
-        tx.onabort = () => reject(failure ?? tx.error ?? new Error('transaction aborted'));
+        tx.onabort = () =>
+          reject(failure ?? tx.error ?? new Error('transaction aborted'));
         const request = store.get(this.#default.workspaceId);
         request.onsuccess = () => {
           try {
@@ -217,24 +228,37 @@ export class PersistentWorkspaceStore {
   recover(): Promise<RecoveryResult> {
     return this.#enqueue(async () => {
       try {
-        const result = await this.#transaction<RecoveryResult>('readonly', (_store, raw) => {
-          if (raw === undefined) {
-            return { status: 'empty', workspace: this.#default, history: [] };
-          }
-          try {
-            const { valid, damaged } = envelope(raw, this.#default.workspaceId);
-            const current = valid[0];
-            if (!current) throw new Error('no valid saved snapshot');
-            return {
-              status: damaged ? 'recovered' : 'current',
-              workspace: current.workspace,
-              history: this.#prune(valid.slice(1)),
-              ...(damaged ? { message: 'Invalid snapshot ignored; storage unchanged' } : {}),
-            };
-          } catch (error) {
-            return { status: 'corrupt', workspace: this.#lastGood, history: [], message: message(error) };
-          }
-        });
+        const result = await this.#transaction<RecoveryResult>(
+          'readonly',
+          (_store, raw) => {
+            if (raw === undefined) {
+              return { status: 'empty', workspace: this.#default, history: [] };
+            }
+            try {
+              const { valid, damaged } = envelope(
+                raw,
+                this.#default.workspaceId,
+              );
+              const current = valid[0];
+              if (!current) throw new Error('no valid saved snapshot');
+              return {
+                status: damaged ? 'recovered' : 'current',
+                workspace: current.workspace,
+                history: this.#prune(valid.slice(1)),
+                ...(damaged
+                  ? { message: 'Invalid snapshot ignored; storage unchanged' }
+                  : {}),
+              };
+            } catch (error) {
+              return {
+                status: 'corrupt',
+                workspace: this.#lastGood,
+                history: [],
+                message: message(error),
+              };
+            }
+          },
+        );
         this.#lastGood = validateWorkspace(result.workspace);
         return result;
       } catch (error) {
@@ -257,27 +281,35 @@ export class PersistentWorkspaceStore {
     }
     return this.#enqueue(async () => {
       try {
-        const result = await this.#transaction<SaveResult>('readwrite', (store, raw) => {
-          let prior: WorkspaceSnapshot[];
-          try {
-            prior = envelope(raw, workspace.workspaceId).valid;
-            if (raw !== undefined && prior.length === 0) {
-              throw new Error('no recoverable snapshot; explicit clear required');
+        const result = await this.#transaction<SaveResult>(
+          'readwrite',
+          (store, raw) => {
+            let prior: WorkspaceSnapshot[];
+            try {
+              prior = envelope(raw, workspace.workspaceId).valid;
+              if (raw !== undefined && prior.length === 0) {
+                throw new Error(
+                  'no recoverable snapshot; explicit clear required',
+                );
+              }
+            } catch (error) {
+              return { status: 'invalid', message: message(error) };
             }
-          } catch (error) {
-            return { status: 'invalid', message: message(error) };
-          }
-          const current = { savedAt: boundedInt(this.#now(), Number.MAX_SAFE_INTEGER), workspace };
-          if (byteSize(current) > MAX_WORKSPACE_BYTES + 128) {
-            throw new Error('snapshot exceeds byte budget');
-          }
-          const next: StoredEnvelope = {
-            schemaVersion: 1,
-            snapshots: [current, ...this.#prune(prior)],
-          };
-          store.put(next, workspace.workspaceId);
-          return { status: 'saved' };
-        });
+            const current = {
+              savedAt: boundedInt(this.#now(), Number.MAX_SAFE_INTEGER),
+              workspace,
+            };
+            if (byteSize(current) > MAX_WORKSPACE_BYTES + 128) {
+              throw new Error('snapshot exceeds byte budget');
+            }
+            const next: StoredEnvelope = {
+              schemaVersion: 1,
+              snapshots: [current, ...this.#prune(prior)],
+            };
+            store.put(next, workspace.workspaceId);
+            return { status: 'saved' };
+          },
+        );
         if (result.status === 'saved') this.#lastGood = workspace;
         return result;
       } catch (error) {

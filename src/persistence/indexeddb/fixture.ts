@@ -13,7 +13,10 @@ import { exportWorkspaceZip, importWorkspaceZip } from './WorkspaceZip.ts';
 
 const output = document.querySelector('#result')!;
 const databaseName = 'ag-m0-18-fixture';
-const initial = createWorkspace('fixture', validateVehicleDefinitionV2(mechanical));
+const initial = createWorkspace(
+  'fixture',
+  validateVehicleDefinitionV2(mechanical),
+);
 const selected = validateWorkspace({
   ...initial,
   vehicle: validateVehicleDefinitionV2(efi),
@@ -73,13 +76,16 @@ async function run(): Promise<void> {
     });
   } else if (stage === 'read') {
     const result = await store.recover();
-    const restored = await importWorkspaceZip(await exportWorkspaceZip(result.workspace));
+    const restored = await importWorkspaceZip(
+      await exportWorkspaceZip(result.workspace),
+    );
     output.textContent = JSON.stringify({
       status: result.status,
       controller: restored.vehicle.control.kind,
       units: restored.displayUnits,
       history: result.history.length,
-      vehicleUnchanged: JSON.stringify(restored.vehicle) === JSON.stringify(efi),
+      vehicleUnchanged:
+        JSON.stringify(restored.vehicle) === JSON.stringify(efi),
     });
   } else if (stage === 'damage') {
     await damageCurrent();

@@ -34,8 +34,20 @@ test('workspace ZIP restores EFI and independent units without changing vehicle'
   state.expertCalibration.intake = { profileId: 'cal', revisionId: 'r1' };
   const restored = await importWorkspaceZip(await exportWorkspaceZip(state));
   assert.deepEqual(restored, state);
-  assert.equal(workspaceDisplayUnit(quantityField('boost', 'pressure', 'gauge'), restored.displayUnits), 'psi');
-  assert.equal(workspaceDisplayUnit(quantityField('oil', 'pressure', 'absolute'), restored.displayUnits), 'bar');
+  assert.equal(
+    workspaceDisplayUnit(
+      quantityField('boost', 'pressure', 'gauge'),
+      restored.displayUnits,
+    ),
+    'psi',
+  );
+  assert.equal(
+    workspaceDisplayUnit(
+      quantityField('oil', 'pressure', 'absolute'),
+      restored.displayUnits,
+    ),
+    'bar',
+  );
   assert.deepEqual(restored.vehicle, fixture('efi'));
 });
 
@@ -43,10 +55,15 @@ test('invalid units, raw research, unknown versions and corrupt ZIP rejected', a
   const state = initial();
   assert.throws(() => validateWorkspace({ ...state, schemaVersion: 99 }));
   assert.throws(() => validateWorkspace({ ...state, rawResearch: [1] }));
-  assert.throws(() => validateWorkspace({
-    ...state,
-    displayUnits: { ...state.displayUnits, quantityDefaults: { pressure: 'hp' } },
-  }));
+  assert.throws(() =>
+    validateWorkspace({
+      ...state,
+      displayUnits: {
+        ...state.displayUnits,
+        quantityDefaults: { pressure: 'hp' },
+      },
+    }),
+  );
   const zip = await exportWorkspaceZip(state);
   await assert.rejects(importWorkspaceZip(zip.slice(0, zip.size - 1)));
 });
@@ -54,9 +71,17 @@ test('invalid units, raw research, unknown versions and corrupt ZIP rejected', a
 test('legacy migration and storage denial preserve explicit ZIP backup', async () => {
   const state = initial();
   const { displayUnits, ...legacy } = state;
-  assert.deepEqual(validateWorkspace({ ...legacy, schemaVersion: 0 }).displayUnits, displayUnits);
-  const store = new PersistentWorkspaceStore(state, { factory: () => undefined });
+  assert.deepEqual(
+    validateWorkspace({ ...legacy, schemaVersion: 0 }).displayUnits,
+    displayUnits,
+  );
+  const store = new PersistentWorkspaceStore(state, {
+    factory: () => undefined,
+  });
   assert.equal((await store.recover()).status, 'unavailable');
   assert.equal((await store.save(state)).status, 'unavailable');
-  assert.deepEqual(await importWorkspaceZip(await exportWorkspaceZip(state)), state);
+  assert.deepEqual(
+    await importWorkspaceZip(await exportWorkspaceZip(state)),
+    state,
+  );
 });
