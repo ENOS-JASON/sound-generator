@@ -10,6 +10,8 @@ const GATES = [
   'positiveTests',
   'negativeTests',
   'fixtures',
+  'artifacts',
+  'acceptance',
   'contracts',
   'dependencies',
   'security',
@@ -31,7 +33,11 @@ function validPath(path) {
     typeof path === 'string' &&
     path.length > 0 &&
     path.length <= 1024 &&
-    !/[\\\x00-\x1f\x7f]/.test(path) &&
+    !path.includes('\\') &&
+    !Array.from(path).some((character) => {
+      const code = character.charCodeAt(0);
+      return code < 32 || code === 127;
+    }) &&
     path.split('/').every((part) => part && part !== '.' && part !== '..')
   );
 }
@@ -118,6 +124,9 @@ export function assessPullRequest(config, evidence) {
     mergeCommitSha: null,
     checked,
     paths,
+    ownerDecisionIds: [],
+    contractVersions: [],
+    gateResults: {},
     reasons,
   };
   const finish = (decision, nextAction) => ({ ...audit, decision, nextAction });
@@ -201,7 +210,9 @@ export function assessPullRequest(config, evidence) {
     reasons.push('SECURITY_OR_LICENSE_CONFLICT');
   }
   if (
+    review?.ownerDecisionStatus !== 'verified' ||
     !strings(review?.ownerDecisionIds) ||
+    review.ownerDecisionIds.some((id) => !config.scope.requiredOwnerDecisions.includes(id)) ||
     config.scope.requiredOwnerDecisions.some(
       (id) => !review.ownerDecisionIds.includes(id),
     )
@@ -226,6 +237,7 @@ export function assessPullRequest(config, evidence) {
     review.headSha !== pr.headSha ||
     review.baseSha !== pr.baseSha ||
     review.independent !== true ||
+    review.unresolvedFindings !== false ||
     review.publicApiImpact !== 'unchanged' ||
     review.architectureImpact !== 'unchanged' ||
     review.ownershipImpact !== 'unchanged' ||
@@ -238,6 +250,11 @@ export function assessPullRequest(config, evidence) {
     return blocked();
   }
 
+  audit.ownerDecisionIds = [...review.ownerDecisionIds];
+  audit.contractVersions = [...config.scope.requiredContractVersions];
+  audit.gateResults = Object.fromEntries(
+    GATES.map((gate) => [gate, ['pass', 'fail'].includes(review.gates?.[gate]) ? review.gates[gate] : 'unverified']),
+  );
   if (GATES.some((gate) => review.gates?.[gate] === 'fail')) {
     reasons.push('TECHNICAL_GATE_FAILED');
     return changes();

@@ -62,6 +62,8 @@ test('shared contract and renamed sensitive paths escalate even if allowlisted',
 test('licensing, unknown owner ADR, and transitive public impact escalate', () => {
   check((_, e) => (e.review.gates.licensing = 'fail'), 'ESCALATE-OWNER', 'SECURITY_OR_LICENSE_CONFLICT');
   check((_, e) => (e.review.ownerDecisionIds = []), 'ESCALATE-OWNER', 'OWNER_DECISION_MISSING');
+  check((_, e) => e.review.ownerDecisionIds.push('ADR-UNKNOWN'), 'ESCALATE-OWNER', 'OWNER_DECISION_MISSING');
+  check((_, e) => (e.review.ownerDecisionStatus = 'unknown'), 'ESCALATE-OWNER', 'OWNER_DECISION_MISSING');
   check((_, e) => (e.review.publicApiImpact = 'changed'), 'ESCALATE-OWNER', 'SHARED_CONTRACT_OR_ARCHITECTURE_CHANGE');
 });
 

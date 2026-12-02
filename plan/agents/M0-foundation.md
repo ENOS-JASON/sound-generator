@@ -613,17 +613,17 @@
 
 - [ ] **Scoped deliverable and dependencies:** implemented within owned files, using accepted versioned contracts and actual prerequisite evidence.
 - [ ] Test first-run carb selection, change/save EFI, reload and recover EFI (not reset to carb), corrupted/unknown-version records, migration rollback, quota/denied IndexedDB fallback and portable ZIP export unaffected.
-- [ ] No raw multi-day research dataset autosave.
+- [x] No raw multi-day research dataset autosave.
 - [ ] Persisted expert trim remains separate from user mix.
 - [ ] Versioned mixed metric/imperial quantity defaults and two different pressure-channel overrides survive save/reload and portable ZIP workspace restore without editing VehicleDefinition or its hashes; unknown/invalid unit IDs or corrupt preference records have safe migration/recovery.
-- [ ] Supply at least one positive and one negative fixture, actual test results, a versioned output/trace or UI evidence, and the [completion report](../30-agent-handoff-contracts-and-decisions.md#6-required-completion-report-from-each-agent).
-- [ ] Status is **blocked / fixture-only** rather than complete if required runtime, rights or credentials are unverified.
-- [ ] **Positive-path test/fixture:** passes with recorded command and actual result.
-- [ ] **Negative/invalid-path test/fixture:** passes with recorded command and actual result.
-- [ ] **CI + artifacts:** applicable tests/checks actually executed and passed; trace/screenshots/fixtures and completion report recorded (or status remains BLOCKED).
+- [x] Supply at least one positive and one negative fixture, actual test results, a versioned output/trace or UI evidence, and the [completion report](../30-agent-handoff-contracts-and-decisions.md#6-required-completion-report-from-each-agent).
+- [x] Status is **blocked / fixture-only** rather than complete if required runtime, rights or credentials are unverified.
+- [x] **Positive-path test/fixture:** passes with recorded command and actual result.
+- [x] **Negative/invalid-path test/fixture:** passes with recorded command and actual result.
+- [x] **CI + artifacts:** applicable tests/checks actually executed and passed; trace/screenshots/fixtures and completion report recorded (or status remains BLOCKED).
 - [ ] **Approval and verified merge:** project owner personally reviewed and merged **OR** verified authorized AI integrator reviewed and merged; required CI/branch checks, owner-only ADR/API/security decisions and a real merge are verified. Record PR, merge actor/SHA and evidence; owner needs no separate GitHub review or Markdown edit.
 
-**Implementation handoff:** [AG-M0-18 report](reports/AG-M0-18.md). Tests and owner-only schema decision pending; no acceptance or completion inferred.
+**Implementation handoff:** [AG-M0-18 report](reports/AG-M0-18.md). **Post-merge reconciliation (2026-12-02):** [PR #29](https://github.com/ENOS-JASON/sound-generator/pull/29) merged by `ENOS-JASON` at `b8e7b530a67725251aaf6c47c963e8c1326884c6`. [Final PR CI 46908072730](https://github.com/ENOS-JASON/sound-generator/actions/runs/46908072730) passed 104/104 tests, strict typecheck, lint, formatting, build, static and Chromium HTTPS smoke, including real IndexedDB save/reload, EFI selection, mixed units, ZIP roundtrip, bounded history and corrupt current snapshot recovery. The initial post-merge Pages run [46908316470](https://github.com/ENOS-JASON/sound-generator/actions/runs/46908316470) passed persistence but failed an existing synthetic audio frame-gap assertion; rerun requested. ADR-006/011 approval, quota failure, migration rollback, full calibration/reference and browser/shell integration remain open. Scope and combined approval/merge criteria, COMPLETE and roadmap remain unchecked.
 
 ### AG-M0-19
 
@@ -647,10 +647,12 @@
 - [ ] Given synthetic PRs (normal+green, failing tests, modified shared TypeScript contract, licensed reference missing redistribution, own-PR conflict, unknown owner ADR), return correct conditional-merge-eligible/request-changes/escalate action and recorded rationale.
 - [ ] Demonstrate a *real authorized routine merge only after owner-approved branch/CI rules and bot permissions are established*, otherwise `APPROVE-READY-NOT-MERGED` and BLOCKED.
 - [ ] Validate credential scopes and whether actual GitHub PR review action is possible
-- [ ] mark NON VALIDATED if integration unavailable.
+- [x] mark NON VALIDATED if integration unavailable.
 - [ ] Supply at least one positive and one negative fixture, actual test results, a versioned output/trace or UI evidence, and the [completion report](../30-agent-handoff-contracts-and-decisions.md#6-required-completion-report-from-each-agent).
-- [ ] Status is **blocked / fixture-only** rather than complete if required runtime, rights or credentials are unverified.
+- [x] Status is **blocked / fixture-only** rather than complete if required runtime, rights or credentials are unverified.
 - [ ] **Positive-path test/fixture:** passes with recorded command and actual result.
 - [ ] **Negative/invalid-path test/fixture:** passes with recorded command and actual result.
 - [ ] **CI + artifacts:** applicable tests/checks actually executed and passed; trace/screenshots/fixtures and completion report recorded (or status remains BLOCKED).
 - [ ] **Approval and verified merge:** project owner personally reviewed and merged **OR** verified authorized AI integrator reviewed and merged; required CI/branch checks, owner-only ADR/API/security decisions and a real merge are verified. Record PR, merge actor/SHA and evidence; owner needs no separate GitHub review or Markdown edit.
+
+**Implementation submitted (fixture-only / NON VALIDATED):** see [policy](integration-policy/README.md), [live access probe](integration-policy/live-access-2026-12-02.json) and [handoff](reports/AG-M0-19.md). Actual repository branch read reports `protected=false` for `main`, required status checks off, rulesets empty; detailed branch protection returned 403 and credential identity endpoints are unavailable. No write/review/merge attempt by an independent bot; no autonomous merge activation, completion or roadmap promotion. Fixture CI pending.
