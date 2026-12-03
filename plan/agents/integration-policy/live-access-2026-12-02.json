@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "repository": "ENOS-JASON/sound-generator",
+  "observedDate": "2026-12-02",
+  "observedMainSha": "b8e7b530a67725251aaf6c47c963e8c1326884c6",
+  "mode": "read-only",
+  "observations": [
+    {
+      "endpoint": "GET /repos/{owner}/{repo}/branches/main",
+      "result": "success",
+      "protected": false,
+      "requiredStatusCheckEnforcement": "off",
+      "requiredStatusChecks": []
+    },
+    {
+      "endpoint": "GET /repos/{owner}/{repo}/rulesets",
+      "result": "success",
+      "visibleRulesets": []
+    },
+    {
+      "endpoint": "GET /repos/{owner}/{repo}/branches/main/protection",
+      "result": "403",
+      "reason": "Resource not accessible by integration"
+    },
+    {
+      "endpoint": "GET /repos/{owner}/{repo}/rules/branches/main",
+      "result": "unsupported by connector"
+    },
+    {
+      "endpoint": "GET /user",
+      "result": "unsupported by connector"
+    },
+    {
+      "endpoint": "GET /installation/repositories",
+      "result": "unsupported by connector"
+    }
+  ],
+  "identityVerified": false,
+  "leastPrivilegeVerified": false,
+  "branchRulesVerified": false,
+  "reviewPermissionVerified": false,
+  "mergePermissionVerified": false,
+  "independentDisposablePrValidated": false,
+  "autonomousMergeEnabled": false,
+  "status": "NON VALIDATED"
+}

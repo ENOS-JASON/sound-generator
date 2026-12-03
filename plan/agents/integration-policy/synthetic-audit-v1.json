@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "policyVersion": "ag-m0-19/v1-proposed",
+  "repository": "ENOS-JASON/sound-generator",
+  "card": "AG-M1-01",
+  "pullRequest": 123,
+  "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "reviewerId": 42,
+  "mode": "fixture",
+  "mergeAuthorized": false,
+  "mergeCommitSha": null,
+  "checked": [
+    {
+      "id": 101,
+      "name": "Check, build and test Pages preview",
+      "conclusion": "success"
+    }
+  ],
+  "paths": [
+    "src/core/physics/engine.ts",
+    "tests/physics.test.mjs"
+  ],
+  "ownerDecisionIds": [
+    "ADR-001"
+  ],
+  "contractVersions": [
+    "events/v1"
+  ],
+  "gateResults": {
+    "sourceInspection": "pass",
+    "positiveTests": "pass",
+    "negativeTests": "pass",
+    "fixtures": "pass",
+    "artifacts": "pass",
+    "acceptance": "pass",
+    "contracts": "pass",
+    "dependencies": "pass",
+    "security": "pass",
+    "licensing": "pass"
+  },
+  "reasons": [
+    "ALL_SYNTHETIC_GATES_PASSED"
+  ],
+  "decision": "CONDITIONAL-MERGE-ELIGIBLE",
+  "nextAction": "Fixture only; no real merge is authorized."
+}
