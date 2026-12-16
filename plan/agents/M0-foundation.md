@@ -402,7 +402,7 @@
 - [ ] **Scoped deliverable and dependencies:** implemented within owned files, using accepted versioned contracts and actual prerequisite evidence.
 - [x] Browser audio unlock and 0.1x/1x continuity
 - [x] seeded sine/impulse FFT peak where expected
-- [ ] no NaN/clip and deadline report.
+- [ ] no NaN/clip and deadline report. **2026-12-16 follow-up:** native Chromium callback timing is now measurable; local runs recorded zero nonfinite/clipped samples, but intermittent frame gaps and a 2.734 ms callback exceeding the 2.667 ms budget keep this criterion unchecked. See [handoff and evidence](reports/AG-M0-12.md#2026-12-16--native-chromium-callback-deadline-measurement-partial).
 - [x] Commit tests/fixtures and an [agent handoff report](../30-agent-handoff-contracts-and-decisions.md#6-required-completion-report-from-each-agent).
 - [x] **Positive-path test/fixture:** passes with recorded command and actual result.
 - [x] **Negative/invalid-path test/fixture:** passes with recorded command and actual result.

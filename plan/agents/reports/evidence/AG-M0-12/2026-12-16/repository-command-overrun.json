@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "task": "AG-M0-12",
+  "command": "CHROME_BIN=/tmp/chromium node tests/pages-smoke.mjs synthetic-audio",
+  "matrixStatus": "fail",
+  "runs": [
+    {
+      "sampleRate": 48000,
+      "playbackScale": 1,
+      "browser": {
+        "product": "HeadlessChrome/158.0.8127.0",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+      },
+      "platform": "linux",
+      "architecture": "x64",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "logicalProcessors": 9,
+      "osRelease": "6.18.64",
+      "renderedFrames": 19200,
+      "nonfiniteSamples": 0,
+      "clippedSamples": 0,
+      "maxOutput": 0.07099437528324837,
+      "frameGaps": 0,
+      "droppedFeatures": 0,
+      "inWorkletDeadline": {
+        "budgetMs": 2.6666666666666665,
+        "timedBlocks": 0,
+        "maxComputeMs": null,
+        "overruns": null
+      },
+      "externalDeadline": {
+        "source": "chromium-cdp-native-worklet-process",
+        "status": "overrun",
+        "budgetMs": 2.6666666666666665,
+        "expectedBlocks": 150,
+        "observedBlocks": 150,
+        "extraCallbacks": 0,
+        "timedBlocks": 150,
+        "p95Ms": 0.3,
+        "p99Ms": 1.459,
+        "maxComputeMs": 2.734,
+        "overruns": 1
+      }
+    },
+    {
+      "sampleRate": 48000,
+      "playbackScale": 0.1,
+      "browser": {
+        "product": "HeadlessChrome/158.0.8127.0",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+      },
+      "platform": "linux",
+      "architecture": "x64",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "logicalProcessors": 9,
+      "osRelease": "6.18.64",
+      "renderedFrames": 192000,
+      "nonfiniteSamples": 0,
+      "clippedSamples": 0,
+      "maxOutput": 0.07099437528213659,
+      "frameGaps": 0,
+      "droppedFeatures": 0,
+      "inWorkletDeadline": {
+        "budgetMs": 2.6666666666666665,
+        "timedBlocks": 0,
+        "maxComputeMs": null,
+        "overruns": null
+      },
+      "externalDeadline": {
+        "source": "chromium-cdp-native-worklet-process",
+        "status": "pass",
+        "budgetMs": 2.6666666666666665,
+        "expectedBlocks": 1500,
+        "observedBlocks": 1500,
+        "extraCallbacks": 0,
+        "timedBlocks": 1500,
+        "p95Ms": 0.081,
+        "p99Ms": 0.289,
+        "maxComputeMs": 1.113,
+        "overruns": 0
+      }
+    },
+    {
+      "sampleRate": 44100,
+      "playbackScale": 1,
+      "browser": {
+        "product": "HeadlessChrome/158.0.8127.0",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+      },
+      "platform": "linux",
+      "architecture": "x64",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "logicalProcessors": 9,
+      "osRelease": "6.18.64",
+      "renderedFrames": 17640,
+      "nonfiniteSamples": 0,
+      "clippedSamples": 0,
+      "maxOutput": 0.059999750753419,
+      "frameGaps": 0,
+      "droppedFeatures": 0,
+      "inWorkletDeadline": {
+        "budgetMs": 2.9024943310657596,
+        "timedBlocks": 0,
+        "maxComputeMs": null,
+        "overruns": null
+      },
+      "externalDeadline": {
+        "source": "chromium-cdp-native-worklet-process",
+        "status": "pass",
+        "budgetMs": 2.9024943310657596,
+        "expectedBlocks": 138,
+        "observedBlocks": 142,
+        "extraCallbacks": 4,
+        "timedBlocks": 142,
+        "p95Ms": 0.147,
+        "p99Ms": 0.341,
+        "maxComputeMs": 0.458,
+        "overruns": 0
+      }
+    },
+    {
+      "sampleRate": 44100,
+      "playbackScale": 0.1,
+      "browser": {
+        "product": "HeadlessChrome/158.0.8127.0",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+      },
+      "platform": "linux",
+      "architecture": "x64",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "logicalProcessors": 9,
+      "osRelease": "6.18.64",
+      "renderedFrames": 176400,
+      "nonfiniteSamples": 0,
+      "clippedSamples": 0,
+      "maxOutput": 0.05999975075342281,
+      "frameGaps": 0,
+      "droppedFeatures": 0,
+      "inWorkletDeadline": {
+        "budgetMs": 2.9024943310657596,
+        "timedBlocks": 0,
+        "maxComputeMs": null,
+        "overruns": null
+      },
+      "externalDeadline": {
+        "source": "chromium-cdp-native-worklet-process",
+        "status": "pass",
+        "budgetMs": 2.9024943310657596,
+        "expectedBlocks": 1379,
+        "observedBlocks": 1383,
+        "extraCallbacks": 4,
+        "timedBlocks": 1383,
+        "p95Ms": 0.067,
+        "p99Ms": 0.138,
+        "maxComputeMs": 0.828,
+        "overruns": 0
+      }
+    }
+  ]
+}

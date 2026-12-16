@@ -125,7 +125,7 @@ function getLocalStatus(url) {
   });
 }
 
-async function verifyHttpsPreview() {
+async function verifyHttpsPreview({ syntheticOnly = false } = {}) {
   verifyStaticArtifact();
   const chrome = findChrome();
   const temporaryDirectory = mkdtempSync(join(tmpdir(), 'ag-m0-02-pages-'));
@@ -163,6 +163,12 @@ async function verifyHttpsPreview() {
     const origin = `https://127.0.0.1:${address.port}`;
     assert.equal(await getLocalStatus(`${origin}${sitePath}`), 200);
     assert.equal(await getLocalStatus(`${origin}${sitePath}drive`), 404);
+    if (syntheticOnly) {
+      await verifyBenchmarkBrowser(chrome, origin, temporaryDirectory, {
+        syntheticOnly: true,
+      });
+      return;
+    }
 
     for (const [fragment, heading] of [
       ['#/drive', 'Drive'],
@@ -263,8 +269,12 @@ if (mode === 'static') {
   verifyStaticArtifact();
 } else if (mode === 'https') {
   await verifyHttpsPreview();
+} else if (mode === 'synthetic-audio') {
+  await verifyHttpsPreview({ syntheticOnly: true });
 } else if (mode === 'live') {
   await verifyPublicSite();
 } else {
-  throw new Error('Usage: node tests/pages-smoke.mjs static|https|live');
+  throw new Error(
+    'Usage: node tests/pages-smoke.mjs static|https|synthetic-audio|live',
+  );
 }
